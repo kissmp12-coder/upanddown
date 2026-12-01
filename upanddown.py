@@ -7,14 +7,16 @@
 동작 순서
   1) 네이버 금융에서 코스피 종목 목록과 종목별 일봉(약 600거래일)을 받습니다.
   2) 수익률·이동평균·거래량·변동성 등 지표를 계산합니다.
+     호재 수집기(hojae.py)가 모은 DART 공시가 있으면 공시 지표(호재·악재·실적 등)도 더합니다.
   3) 과거 데이터로 "다음날 오를까?"를 학습합니다 (Gradient Boosting).
   4) 최근 120거래일로 백테스트(실전처럼 미래를 모르는 상태에서 검증)를 하고,
      그 결과로 확률을 보정합니다. 화면에 나오는 %는 이 보정된 값입니다.
+     공시를 넣은 모델과 뺀 모델을 같은 기간으로 검증해 나란히 보여줍니다.
   5) 결과를 docs/results.json, 추천 기록을 docs/history.json 에 저장합니다.
 
 실행
-  python upanddown.py --out docs          # 실제 데이터
-  python upanddown.py --out docs --demo   # 인터넷 없이 가상 데이터로 시험
+  python upanddown.py --out docs --dart data/dart   # 실제 데이터
+  python upanddown.py --out docs --demo             # 인터넷 없이 가상 데이터로 시험
 
 주의: 이 프로그램의 확률은 통계 모델의 추정치이며 투자 권유가 아닙니다.
 """
@@ -34,6 +36,8 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
+
+import hojae  # 호재 수집기 (같은 폴더의 hojae.py)
 
 # ─────────────────────────── 설정값 ───────────────────────────
 KST = ZoneInfo("Asia/Seoul")
@@ -73,6 +77,16 @@ FEATURES = [
     "mkt_r1", "mkt_r5", "breadth", "rel_r1", "rel_r5",
     "rk_r1", "rk_r5", "rk_r20", "rk_vr1", "rk_vol20",
 ]
+
+# 공시 지표 (hojae.py 데이터가 있을 때만 사용). 'd_' = 당일(직전 거래일 이후~당일) 공시 건수
+DART_CATS = {               # 지표 이름: 공시 분류
+    "d_contract": ["공급계약"],
+    "d_buyback": ["자사주매입", "자사주소각"],
+    "d_dilution": ["유상증자", "사채발행"],
+    "d_earn": ["실적"],
+    "d_clarify": ["해명"],
+}
+DART_FEATURES = ["d_any", "d_pos", "d_neg", *DART_CATS, "d_pos5", "d_neg5", "d_any5", "d_since_pos"]
 
 
 def log(msg: str) -> None:
@@ -281,7 +295,26 @@ def _roll(df: pd.DataFrame, col: str, n: int, how: str = "mean") -> pd.Series:
     return getattr(r, how)().reset_index(level=0, drop=True)
 
 
-def build_features(px: pd.DataFrame) -> pd.DataFrame:
+def dart_daily(dart: pd.DataFrame, trade_dates) -> pd.DataFrame:
+    """공시를 '처음 반영될 수 있는 거래일'(공시일 당일, 휴일이면 다음 거래일)에 붙여 종목·날짜별 건수로 집계"""
+    d = dart[~dart["corr"]]
+    td = np.sort(pd.to_datetime(pd.Series(trade_dates)).unique())
+    idx = np.searchsorted(td, d["date"].values, side="left")
+    ok = idx < len(td)
+    d = d[ok]
+    out = pd.DataFrame({
+        "code": d["stock_code"].values,
+        "date": td[idx[ok]],
+        "d_any": 1.0,
+        "d_pos": (d["tone"] > 0).astype(float).values,
+        "d_neg": (d["tone"] < 0).astype(float).values,
+    })
+    for k, cats in DART_CATS.items():
+        out[k] = d["category"].isin(cats).astype(float).values
+    return out.groupby(["code", "date"], as_index=False).sum()
+
+
+def build_features(px: pd.DataFrame, dart: pd.DataFrame | None = None) -> pd.DataFrame:
     df = px.sort_values(["code", "date"]).reset_index(drop=True)
     g = df.groupby("code", sort=False)
     c = df["close"]
@@ -333,6 +366,18 @@ def build_features(px: pd.DataFrame) -> pd.DataFrame:
     df["y"] = np.where(ok, (nxt > c).astype(float), np.nan)
     df.loc[~ok, "next_ret"] = np.nan
 
+    # 공시 지표 (호재 수집기 데이터가 있을 때)
+    if dart is not None and len(dart):
+        dd = dart_daily(dart, df["date"].values)
+        df = df.merge(dd, on=["code", "date"], how="left")
+        base_cols = ["d_any", "d_pos", "d_neg", *DART_CATS]
+        df[base_cols] = df[base_cols].fillna(0.0)
+        for k in ("pos", "neg", "any"):
+            df[f"d_{k}5"] = _roll(df, f"d_{k}", 5, "sum")
+        p2 = df.groupby("code", sort=False).cumcount()
+        last_pos = p2.where(df["d_pos"] > 0).groupby(df["code"]).ffill()
+        df["d_since_pos"] = (p2 - last_pos).fillna(60).clip(upper=60)
+
     # 분석 대상(유동성·데이터 충분·거래 중)만 남김
     valid = (
         (df["volume"] > 0)
@@ -362,7 +407,7 @@ def make_model():
     from sklearn.ensemble import HistGradientBoostingClassifier
 
     return HistGradientBoostingClassifier(
-        learning_rate=0.05, max_iter=300, max_leaf_nodes=31, min_samples_leaf=400,
+        learning_rate=0.05, max_iter=300, max_leaf_nodes=31, min_samples_leaf=200,  # 드문 공시도 학습되도록
         l2_regularization=1.0, early_stopping=True, validation_fraction=0.1,
         n_iter_no_change=25, random_state=42,
     )
@@ -382,14 +427,19 @@ class Calibrator:
         return np.log(p / (1 - p)).reshape(-1, 1)
 
     def fit(self, p, y):
-        self.lr.fit(self._logit(p), np.asarray(y).astype(int))
+        y = np.asarray(y).astype(int)
+        self.lr.fit(self._logit(p), y)
+        # 점수가 높을수록 오히려 덜 올랐다면(거꾸로 된 모델) 순서를 뒤집지 않고 평균값으로 표시
+        self.const = float(y.mean()) if self.lr.coef_[0][0] <= 0 else None
         return self
 
     def predict(self, p):
+        if self.const is not None:
+            return np.full(len(np.atleast_1d(p)), self.const)
         return self.lr.predict_proba(self._logit(p))[:, 1]
 
 
-def backtest(lab: pd.DataFrame, test_days: int):
+def backtest(lab: pd.DataFrame, test_days: int, feats: list[str] = FEATURES, label: str = ""):
     """최근 test_days 거래일을 '모르는 미래'로 두고 검증. (지표, 확률보정기) 반환"""
     from sklearn.metrics import roc_auc_score
 
@@ -397,10 +447,10 @@ def backtest(lab: pd.DataFrame, test_days: int):
     test_days = min(test_days, max(20, len(dates) // 4))
     start = dates[-test_days]
     tr, te = lab[lab["date"] < start], lab[lab["date"] >= start].copy()
-    log(f"백테스트: 학습 {len(tr):,}행 / 검증 {len(te):,}행 ({test_days}거래일)")
+    log(f"백테스트{label}: 학습 {len(tr):,}행 / 검증 {len(te):,}행 ({test_days}거래일)")
 
-    m = make_model().fit(tr[FEATURES], tr["y"])
-    te["p"] = m.predict_proba(te[FEATURES])[:, 1]
+    m = make_model().fit(tr[feats], tr["y"])
+    te["p"] = m.predict_proba(te[feats])[:, 1]
 
     top = te.sort_values(["date", "p"], ascending=[True, False]).groupby("date").head(TOP_N)
     daily = top.groupby("date").agg(hit=("y", "mean"), ret=("next_ret", "mean"))
@@ -427,6 +477,33 @@ def backtest(lab: pd.DataFrame, test_days: int):
         "days_beat_half": round(float((daily["hit"] > 0.5).mean()) * 100, 1),
     }
     return stats, cal
+
+
+# 공시 종류별 '다음 거래일 상승 비율' (화면의 "공시가 나온 다음날, 실제로 올랐을까?")
+EVENT_GROUPS = [
+    ("호재 공시 전체", "d_pos", 1), ("악재 공시 전체", "d_neg", -1),
+    ("공급계약", "d_contract", 1), ("자사주 매입·소각", "d_buyback", 1),
+    ("유상증자·사채 발행", "d_dilution", -1), ("실적 발표", "d_earn", 0),
+    ("조회공시 답변", "d_clarify", 0),
+]
+
+
+def event_stats(lab: pd.DataFrame, min_n: int = 30) -> dict:
+    rows = []
+    for label, col, tone in EVENT_GROUPS:
+        sub = lab[lab[col] > 0]
+        if len(sub) >= min_n:
+            rows.append({"label": label, "tone": tone, "n": int(len(sub)),
+                         "up": round(float(sub["y"].mean()) * 100, 1),
+                         "ret": round(float(sub["next_ret"].mean()) * 100, 2)})
+    none = lab[lab["d_any"] == 0]
+    return {
+        "start": lab["date"].min().strftime("%Y-%m-%d"),
+        "end": lab["date"].max().strftime("%Y-%m-%d"),
+        "base_up": round(float(lab["y"].mean()) * 100, 1),
+        "none_up": round(float(none["y"].mean()) * 100, 1) if len(none) else None,
+        "rows": rows,
+    }
 
 
 # ─────────────────────────── 추천 기록 ───────────────────────────
@@ -478,6 +555,7 @@ def update_history(path: Path, px: pd.DataFrame, new_entry: dict) -> list:
 def main() -> int:
     ap = argparse.ArgumentParser(description="업앤다운 — 코스피 다음날 상승 확률 상위 10")
     ap.add_argument("--out", default="docs", help="결과 저장 폴더 (기본: docs)")
+    ap.add_argument("--dart", default="data/dart", help="호재 수집기(hojae.py)가 모은 공시 폴더")
     ap.add_argument("--demo", action="store_true", help="인터넷 없이 가상 데이터로 실행")
     ap.add_argument("--force", action="store_true", help="이미 최신이어도 다시 계산")
     ap.add_argument("--workers", type=int, default=WORKERS)
@@ -490,46 +568,85 @@ def main() -> int:
     now = datetime.now(KST)
 
     # 1) 데이터
+    dart, dstate = None, {}
     if args.demo:
         log("가상 데이터 모드(--demo)")
         names, px = make_demo_data()
+        dart, dstate = hojae.make_demo(px)
+        hojae.write_today_json(dart, dstate, out, demo=True, names=dict(zip(names["code"], names["name"])))
     else:
+        dart_ready = (Path(args.dart) / "_state.json").exists()
         if res_path.exists() and not args.force:
             try:
                 prev = json.loads(res_path.read_text(encoding="utf-8"))
                 probe = fetch_daily("005930", 5)  # 삼성전자로 최신 거래일 확인
                 latest = probe["date"].max().strftime("%Y-%m-%d")
-                if prev.get("base_date") == latest and not prev.get("demo") and not prev.get("partial"):
+                same_dart = bool((prev.get("dart") or {}).get("enabled")) == dart_ready
+                if (prev.get("base_date") == latest and not prev.get("demo")
+                        and not prev.get("partial") and same_dart):
                     log(f"이미 {latest} 기준 결과가 있어 종료합니다. (--force 로 재계산)")
                     return 0
             except Exception as e:
                 log(f"최신 여부 확인 실패, 계속 진행: {e}")
+        if dart_ready:
+            try:
+                dart, dstate = hojae.load_disclosures(args.dart)
+                if dart.empty:
+                    dart = None
+                else:
+                    log(f"공시 {len(dart):,}건 불러옴 ({dstate.get('start')} ~ {dstate.get('until')})")
+            except Exception as e:
+                log(f"공시 데이터를 읽지 못해 공시 없이 진행합니다: {e}")
+                dart = None
+        else:
+            log("공시 데이터 없음 → 시세 지표만으로 진행 (DART 키를 등록하면 공시도 반영됩니다)")
         names = get_kospi_list()
         log(f"일봉 수신 시작 ({len(names)}종목 × 최대 {HISTORY_DAYS}일)")
         px = fetch_all(names["code"].tolist(), HISTORY_DAYS, args.workers)
 
     # 2) 지표
     log("지표 계산 중…")
-    feat = build_features(px)
+    use_dart = dart is not None
+    feat = build_features(px, dart)
     latest_date = feat["date"].max()
     lab = feat[feat["y"].notna()]
-    log(f"분석 대상 {feat['code'].nunique()}종목, 학습 가능 {len(lab):,}행, 기준일 {latest_date:%Y-%m-%d}")
+    if use_dart:   # 공시를 모으기 시작한 날 이후만 학습 (그 전은 '공시 없음'이 아니라 '모름'이므로)
+        lab = lab[lab["date"] >= pd.Timestamp(dstate["start"]) + pd.Timedelta(days=7)]
+    feats = FEATURES + DART_FEATURES if use_dart else FEATURES
+    log(f"분석 대상 {feat['code'].nunique()}종목, 학습 가능 {len(lab):,}행, 기준일 {latest_date:%Y-%m-%d}, "
+        f"지표 {len(feats)}개{' (공시 포함)' if use_dart else ''}")
     if len(lab) < 20000:
         raise RuntimeError("학습 데이터가 너무 적습니다.")
 
-    # 3) 백테스트 + 확률 보정
-    stats, cal = backtest(lab, TEST_DAYS)
+    # 3) 백테스트 + 확률 보정 (공시가 있으면 '공시 빼고' 모델도 같은 기간으로 검증해 비교)
+    stats, cal = backtest(lab, TEST_DAYS, feats, " (공시 포함)" if use_dart else "")
     log(f"백테스트 결과: 상위{TOP_N} 실제 상승비율 {stats['top_hit']}% "
         f"(전체 평균 {stats['base_rate']}%), AUC {stats['auc']}")
+    base_stats, ev = None, None
+    if use_dart:
+        base_stats, _ = backtest(lab, TEST_DAYS, FEATURES, " (공시 빼고)")
+        log(f"  공시 빼고: 상위{TOP_N} 실제 상승비율 {base_stats['top_hit']}%, AUC {base_stats['auc']}")
+        ev = event_stats(lab)
 
     # 4) 전체 데이터로 다시 학습 → 오늘 기준 예측
     log("최종 모델 학습 중…")
-    model = make_model().fit(lab[FEATURES], lab["y"])
+    model = make_model().fit(lab[feats], lab["y"])
     today = feat[feat["date"] == latest_date].copy()
-    today["raw"] = model.predict_proba(today[FEATURES])[:, 1]
+    today["raw"] = model.predict_proba(today[feats])[:, 1]
     today["prob"] = cal.predict(today["raw"])
     today = today.merge(names, on="code", how="left")
     top = today.sort_values("raw", ascending=False).head(TOP_N)
+
+    # 오늘(직전 거래일 이후) 나온 종목별 공시 → 화면 배지용
+    events: dict[str, list] = {}
+    if use_dart:
+        tds = np.sort(feat["date"].unique())
+        prev_td = pd.Timestamp(tds[-2]) if len(tds) > 1 else latest_date - pd.Timedelta(days=1)
+        e = dart[(dart["date"] > prev_td) & (dart["date"] <= latest_date) & ~dart["corr"]
+                 & ((dart["tone"] != 0) | (dart["category"] == "실적"))]
+        for code, grp in e.groupby("stock_code"):
+            events[code] = [{"category": c, "tone": int(t)}
+                            for c, t in grp[["category", "tone"]].drop_duplicates().itertuples(index=False)]
 
     picks = []
     for i, r in enumerate(top.itertuples(), 1):
@@ -543,6 +660,7 @@ def main() -> int:
             "change": round(float(r.r1) * 100, 2),
             "vol_ratio": round(float(r.vr1), 2) if pd.notna(r.vr1) else None,
             "tv_eok": round(float(r.tv) / 1e8, 1),
+            "events": events.get(r.code, []),
         })
 
     partial = (not args.demo) and (latest_date.date() == now.date()) and (now.hour * 60 + now.minute < 15 * 60 + 40)
@@ -557,7 +675,11 @@ def main() -> int:
         "avg_prob": round(float(today["prob"].mean()) * 100, 1),
         "picks": picks,
         "backtest": stats,
-        "model": {"train_rows": int(len(lab)), "features": len(FEATURES)},
+        "backtest_base": base_stats,
+        "event_stats": ev,
+        "dart": {"enabled": use_dart, "start": dstate.get("start"), "until": dstate.get("until"),
+                 "rows": int(len(dart)) if use_dart else 0},
+        "model": {"train_rows": int(len(lab)), "features": len(feats)},
     }
 
     entry = {
