@@ -1,0 +1,159 @@
+{
+ "enabled": true,
+ "demo": false,
+ "updated_at": "2026-12-01T20:58+09:00",
+ "coverage_start": "2024-06-14",
+ "date": "2026-12-01",
+ "items": [
+  {
+   "code": "100840",
+   "name": "SNT에너지",
+   "category": "공급계약",
+   "tone": 1,
+   "title": "단일판매ㆍ공급계약체결",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201800174"
+  },
+  {
+   "code": "036530",
+   "name": "SNT홀딩스",
+   "category": "공급계약",
+   "tone": 1,
+   "title": "단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201800192"
+  },
+  {
+   "code": "439260",
+   "name": "대한조선",
+   "category": "공급계약",
+   "tone": 1,
+   "title": "단일판매ㆍ공급계약체결",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201800134"
+  },
+  {
+   "code": "010140",
+   "name": "삼성중공업",
+   "category": "공급계약",
+   "tone": 1,
+   "title": "단일판매ㆍ공급계약체결",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201800196"
+  },
+  {
+   "code": "005490",
+   "name": "POSCO홀딩스",
+   "category": "자사주매입",
+   "tone": 1,
+   "title": "주요사항보고서(자기주식취득결정)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000223"
+  },
+  {
+   "code": "002700",
+   "name": "신일전자",
+   "category": "자사주매입",
+   "tone": 1,
+   "title": "주요사항보고서(자기주식취득결정)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000116"
+  },
+  {
+   "code": "032560",
+   "name": "황금에스티",
+   "category": "자사주매입",
+   "tone": 1,
+   "title": "주요사항보고서(자기주식취득신탁계약체결결정)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000131"
+  },
+  {
+   "code": "002700",
+   "name": "신일전자",
+   "category": "자사주소각",
+   "tone": 1,
+   "title": "주식소각결정",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201800325"
+  },
+  {
+   "code": "001260",
+   "name": "남광토건",
+   "category": "소송·위험",
+   "tone": -1,
+   "title": "소송등의제기ㆍ신청(일정금액이상의청구)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201800832"
+  },
+  {
+   "code": "377740",
+   "name": "바이오노트",
+   "category": "소송·위험",
+   "tone": -1,
+   "title": "소송등의제기ㆍ신청(자율공시:일정금액미만의청구)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201800533"
+  },
+  {
+   "code": "137310",
+   "name": "에스디바이오센서",
+   "category": "소송·위험",
+   "tone": -1,
+   "title": "소송등의제기ㆍ신청(일정금액이상의청구)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201800483"
+  },
+  {
+   "code": "007570",
+   "name": "일양약품",
+   "category": "소송·위험",
+   "tone": -1,
+   "title": "투자유의안내 (일양약품1우선주 관리종목지정 우려 예고)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201800885"
+  },
+  {
+   "code": "130660",
+   "name": "한전산업",
+   "category": "소송·위험",
+   "tone": -1,
+   "title": "횡령ㆍ배임사실확인",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201800579"
+  },
+  {
+   "code": "003620",
+   "name": "KG모빌리티",
+   "category": "실적",
+   "tone": 0,
+   "title": "영업(잠정)실적(공정공시)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201800606"
+  },
+  {
+   "code": "000270",
+   "name": "기아",
+   "category": "실적",
+   "tone": 0,
+   "title": "영업(잠정)실적(공정공시)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201800588"
+  },
+  {
+   "code": "032350",
+   "name": "롯데관광개발",
+   "category": "실적",
+   "tone": 0,
+   "title": "연결재무제표기준영업(잠정)실적(공정공시)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201800869"
+  },
+  {
+   "code": "003610",
+   "name": "방림",
+   "category": "실적",
+   "tone": 0,
+   "title": "매출액또는손익구조30%(대규모법인은15%)이상변경",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201800584"
+  },
+  {
+   "code": "005380",
+   "name": "현대자동차",
+   "category": "실적",
+   "tone": 0,
+   "title": "영업(잠정)실적(공정공시)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201800598"
+  }
+ ],
+ "counts": {
+  "pos": 8,
+  "neg": 5,
+  "earn": 5,
+  "all": 62
+ }
+}
