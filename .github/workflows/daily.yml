@@ -2,11 +2,13 @@ name: 업앤다운 매일 업데이트
 
 on:
   schedule:
-    - cron: "20 7 * * 1-5"   # 평일 16:20 (한국시간) = 07:20 UTC
+    # 평일 18:30 · 19:30 · 21:30 (한국시간). 장 마감 후 공시까지 모인 뒤 계산합니다.
+    # 늦어지거나 빠지는 날을 대비해 3번 예약하며, 이미 업데이트된 날은 바로 끝납니다.
+    - cron: "30 9,10,12 * * 1-5"
   workflow_dispatch:          # Actions 탭에서 'Run workflow'로 직접 실행
 
 permissions:
-  contents: write   # 결과(json)를 저장소에 기록
+  contents: write   # 결과(json)와 공시 데이터를 저장소에 기록
   pages: write      # 결과 페이지 게시
   id-token: write
 
@@ -17,7 +19,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -32,14 +34,20 @@ jobs:
       - name: 라이브러리 설치
         run: pip install -r requirements.txt
 
-      - name: 예측 실행
-        run: python upanddown.py --out docs
+      - name: 호재(공시) 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python hojae.py --data data/dart --out docs
 
-      - name: 결과 저장 (추천 기록 보관용)
+      - name: 예측 실행
+        run: python upanddown.py --out docs --dart data/dart
+
+      - name: 결과 저장 (추천 기록·공시 데이터 보관용)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/results.json docs/history.json || true
+          git add docs/results.json docs/history.json docs/hojae.json
+          if [ -d data ]; then git add data; fi
           if git diff --cached --quiet; then
             echo "변경 없음"
           else

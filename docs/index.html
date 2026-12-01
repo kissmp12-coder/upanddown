@@ -11,12 +11,12 @@
 <style>
   :root{
     --bg:#f4f5f7; --card:#ffffff; --ink:#191f28; --sub:#6b7684; --line:#e5e8eb;
-    --up:#f04452; --down:#3182f6; --up-soft:#fde8ea; --accent:#191f28;
+    --up:#f04452; --down:#3182f6; --up-soft:#fde8ea; --down-soft:#e8f1fe; --accent:#191f28;
     --radius:18px;
   }
   @media (prefers-color-scheme: dark){
     :root{ --bg:#0f1115; --card:#1a1d23; --ink:#eceef1; --sub:#9aa1ab; --line:#2a2e36;
-           --up-soft:#3a1d22; --accent:#eceef1; }
+           --up-soft:#3a1d22; --down-soft:#17263d; --accent:#eceef1; }
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg);color:var(--ink);
@@ -72,6 +72,36 @@
   .err{padding:40px 20px;text-align:center;color:var(--sub);font-size:14px;line-height:1.6}
   a{color:inherit}
   .up{color:var(--up)} .down{color:var(--down)}
+  .card h2 small{font-size:13px;font-weight:500;color:var(--sub);margin-left:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .chip{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--line);color:var(--sub);white-space:nowrap}
+  .chip.pos{background:var(--up-soft);color:var(--up)}
+  .chip.neg{background:var(--down-soft);color:var(--down)}
+  .dl a{display:block;text-decoration:none;padding:11px 18px;border-top:1px solid var(--line)}
+  .dl a:first-child{border-top:none}
+  .dl .t{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;letter-spacing:-.3px}
+  .dl .t .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dl .s{font-size:12px;color:var(--sub);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hidden{display:none !important}
+  .more{display:block;width:calc(100% - 36px);margin:4px 18px 14px;padding:11px;border:0;border-radius:12px;background:var(--bg);color:var(--ink);font-size:14px;font-weight:600;font-family:inherit}
+  .ev{padding:2px 18px 14px}
+  .ev .e{display:grid;grid-template-columns:1fr 78px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+  .ev .e:first-child{border-top:none}
+  .ev .l{font-size:14px;font-weight:700} .ev .l small{font-weight:400;color:var(--sub);font-size:12px;margin-left:4px}
+  .ev .track{position:relative;height:8px;background:var(--line);border-radius:8px;margin-top:7px}
+  .ev .track i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--sub)}
+  .ev .track i.up{background:var(--up)} .ev .track i.down{background:var(--down)}
+  .ev .track em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.55}
+  .ev .v{text-align:right;font-size:18px;font-weight:800;letter-spacing:-.4px}
+  .ev .v small{display:block;font-size:11.5px;font-weight:500;color:var(--sub);letter-spacing:0}
+  .cmp{margin:0 18px 12px;border-radius:14px;background:var(--bg);padding:12px 14px}
+  .cmp .k{font-size:12px;color:var(--sub);margin-bottom:6px}
+  .cmp table{width:100%;border-collapse:collapse;font-size:14px}
+  .cmp th,.cmp td{padding:5px 0;text-align:right}
+  .cmp th{font-size:12px;color:var(--sub);font-weight:600}
+  .cmp td:first-child,.cmp th:first-child{text-align:left;color:var(--sub);font-weight:400;font-size:13px}
+  .cmp td b{font-weight:800}
+  .cmp p{margin:8px 0 0;font-size:13px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -85,7 +115,8 @@
   <footer>
     확률은 과거 시세로 학습한 통계 모델의 추정치이며, 최근 검증 결과로 보정한 값입니다.
     주가의 하루 등락은 예측이 매우 어려워 대부분의 날 50% 근처에 머뭅니다.
-    투자 권유가 아니며, 매매 판단과 책임은 본인에게 있습니다. 데이터: 네이버 금융.
+    공시는 제목으로 자동 분류한 것이라 실제 내용과 다를 수 있으니 원문을 확인하세요.
+    투자 권유가 아니며, 매매 판단과 책임은 본인에게 있습니다. 데이터: 네이버 금융, 금융감독원 전자공시(DART).
   </footer>
 </div>
 <script>
@@ -104,7 +135,64 @@ async function load(name){
   return r.json();
 }
 
-function render(res, hist){
+const tcls = (t) => t > 0 ? "pos" : t < 0 ? "neg" : "";
+const chip = (cat, t) => `<span class="chip ${tcls(t)}">${t>0?"📢 ":t<0?"⚠ ":""}${esc(cat)}</span>`;
+
+function disclosureCard(hj){
+  if(!hj) return "";
+  if(!hj.enabled){
+    return `<section class="card"><h2>오늘의 공시</h2>
+      <div class="empty">아직 공시가 연결되지 않았어요. DART 키를 등록하면 코스피 호재·악재 공시가 여기에 매일 정리되고, 예측에도 반영돼요.</div></section>`;
+  }
+  const c = hj.counts || {}, items = hj.items || [], SHOW = 8;
+  let h = `<section class="card"><h2>오늘의 공시${hj.date ? `<small>${kdate(hj.date)}</small>` : ""}</h2>
+    <div class="desc">코스피 호재 ${c.pos||0}건 · 악재 ${c.neg||0}건 · 실적 ${c.earn||0}건 · 누르면 DART 원문이 열려요.</div>`;
+  if(hj.warning) h += `<div class="notice" style="margin:0 18px 10px">공시 업데이트 실패: ${esc(hj.warning)}</div>`;
+  if(!items.length){
+    h += `<div class="empty">이날은 호재·악재로 분류된 공시가 없었어요.</div>`;
+  } else {
+    h += `<div class="dl">`;
+    items.forEach((it, i) => {
+      h += `<a href="${esc(it.url)}" target="_blank" rel="noopener" class="${i >= SHOW ? "hidden x" : ""}">
+        <div class="t"><span class="nm">${esc(it.name)}</span>${chip(it.category, it.tone)}</div>
+        <div class="s">${esc(it.title)}</div></a>`;
+    });
+    h += `</div>`;
+    if(items.length > SHOW) h += `<button class="more" onclick="document.querySelectorAll('.dl a.x').forEach(e=>e.classList.remove('hidden'));this.remove()">공시 ${items.length - SHOW}건 더 보기</button>`;
+  }
+  return h + `</section>`;
+}
+
+function eventCard(ev){
+  if(!ev || !ev.rows || !ev.rows.length) return "";
+  const pos = (v) => Math.max(0, Math.min(100, (v - 30) / 40 * 100));   // 30%~70% 구간을 막대로
+  let h = `<section class="card"><h2>공시가 나온 다음날, 실제로 올랐을까?</h2>
+    <div class="desc">${ev.start} ~ ${ev.end}, 분석 대상 종목 기준이에요. 세로선은 전체 평균(${ev.base_up.toFixed(1)}%)이에요.
+    장중에 나온 공시는 그날 주가에 이미 반영됐을 수 있어요.</div><div class="ev">`;
+  for(const r of ev.rows){
+    const d = r.up - ev.base_up, c = d >= 1 ? "up" : d <= -1 ? "down" : "";
+    h += `<div class="e"><div><div class="l">${esc(r.label)}<small>${fmt(r.n)}건</small></div>
+        <div class="track"><i class="${c}" style="width:${pos(r.up)}%"></i><em style="left:${pos(ev.base_up)}%"></em></div></div>
+      <div class="v ${c}">${r.up.toFixed(1)}%<small>평균 ${sign(r.ret)}</small></div></div>`;
+  }
+  return h + `</div></section>`;
+}
+
+function compareBlock(b, bb){
+  if(!bb) return "";
+  const d = +(b.top_hit - bb.top_hit).toFixed(1);
+  const msg = d >= 3 ? `공시를 넣으니 TOP 10 상승 비율이 ${d}%p 올랐어요. 의미 있는 차이예요.`
+    : d >= 1 ? `공시를 넣으니 ${d}%p 올랐지만, 이 정도는 우연일 수도 있어요.`
+    : d > -1 ? `공시를 넣어도 거의 차이가 없어요. 아직 공시 효과가 뚜렷하지 않은 기간이에요.`
+    : `공시를 넣었더니 오히려 ${Math.abs(d)}%p 낮아졌어요. 이 기간엔 공시가 도움이 안 됐어요.`;
+  return `<div class="cmp"><div class="k">공시를 넣기 전과 후 (같은 기간 검증)</div>
+    <table><tr><th></th><th>공시 빼고</th><th>공시 포함</th></tr>
+    <tr><td>TOP 10 상승 비율</td><td>${bb.top_hit}%</td><td><b class="${cls(d)}">${b.top_hit}%</b></td></tr>
+    <tr><td>TOP 10 평균 수익률</td><td>${sign(bb.top_avg_ret)}</td><td><b class="${cls(b.top_avg_ret - bb.top_avg_ret)}">${sign(b.top_avg_ret)}</b></td></tr>
+    </table><p>${msg}</p></div>`;
+}
+
+function render(res, hist, hj){
   const gen = new Date(res.generated_at);
   $("#date").innerHTML = `${kdate(res.base_date)} 종가 기준
     <small>업데이트 ${gen.toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})}
@@ -125,12 +213,14 @@ function render(res, hist){
       <div style="min-width:0">
         <div class="name">${esc(p.name)}</div>
         <div class="meta"><span>${fmt(p.close)}원 <span class="${cls(p.change)}">${sign(p.change)}</span></span> · <span>${esc(p.code)}</span>${vr}</div>
+        ${(p.events||[]).length ? `<div class="chips">${p.events.map(e => chip(e.category, e.tone)).join("")}</div>` : ""}
       </div>
       <div class="prob"><b class="${p.prob>=50?"hi":""}">${p.prob.toFixed(1)}<span>%</span></b>
         <div class="bar"><i style="width:${w}%"></i><em></em></div></div>
     </div>`;
   }
   html += `</section>`;
+  html += disclosureCard(hj);
 
   // 백테스트
   const b = res.backtest;
@@ -146,8 +236,10 @@ function render(res, hist){
       <div class="stat"><div class="k">TOP 10 다음날 평균 수익률</div><div class="v ${cls(b.top_avg_ret)}">${sign(b.top_avg_ret)}</div></div>
       <div class="stat"><div class="k">전체 종목 평균 수익률</div><div class="v ${cls(b.all_avg_ret)}">${sign(b.all_avg_ret)}</div></div>
     </div>
+    ${compareBlock(b, res.backtest_base)}
     <div class="verdict">${verdict}</div>
   </section>`;
+  html += eventCard(res.event_stats);
 
   // 실제 추천 기록
   const done = (hist||[]).filter(h => h.result).reverse();
@@ -171,8 +263,9 @@ function render(res, hist){
 
 (async () => {
   try{
-    const [res, hist] = await Promise.all([load("results.json"), load("history.json").catch(()=>[])]);
-    render(res, hist);
+    const [res, hist, hj] = await Promise.all([
+      load("results.json"), load("history.json").catch(()=>[]), load("hojae.json").catch(()=>null)]);
+    render(res, hist, hj);
   }catch(e){
     $("#date").textContent = "";
     $("#app").innerHTML = `<div class="err">아직 결과가 없어요.<br>GitHub의 Actions 탭에서 첫 실행이 끝나면 여기에 표시됩니다.</div>`;
