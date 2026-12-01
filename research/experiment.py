@@ -384,6 +384,30 @@ def make_labels(df: pd.DataFrame, target: float, mode: str, stop: float | None =
     return y, missr, pd.Series(ret, index=df.index).where(ok)
 
 
+def make_swing_labels(px: pd.DataFrame, df: pd.DataFrame, target: float, horizon: int):
+    """내일 시가 매수 → horizon 거래일 안에 +target 닿으면 매도, 못 닿으면 마지막 날 종가 매도"""
+    p = px.sort_values(["code", "date"])
+    g = p.groupby("code", sort=False)
+    o1 = g["open"].shift(-1)
+    hs = pd.concat([g["high"].shift(-k) for k in range(1, horizon + 1)], axis=1)
+    vs = pd.concat([g["volume"].shift(-k) for k in range(1, horizon + 1)], axis=1)
+    cH = g["close"].shift(-horizon)
+    hit_mat = hs.values >= (o1.values * (1 + target))[:, None]
+    hit = hit_mat.any(axis=1)
+    first = np.where(hit, hit_mat.argmax(axis=1) + 1, horizon)
+    ok = np.array((o1.notna() & cH.notna() & (vs > 0).all(axis=1)
+                   & ((o1 / p["close"] - 1).abs() <= 0.31)).to_numpy(), dtype=bool, copy=True)
+    miss = np.array((cH / o1 - 1).to_numpy(), dtype=float, copy=True)
+    ok = ok & (np.abs(np.nan_to_num(miss, nan=9.0)) <= 0.6)
+    lab = pd.DataFrame({"code": p["code"].values, "date": p["date"].values,
+                        "y": np.where(ok, hit.astype(float), np.nan),
+                        "miss_ret": np.where(ok & ~hit, miss, np.nan),
+                        "ret": np.where(ok, np.where(hit, target, miss) - COST, np.nan),
+                        "hold_days": np.where(ok, first, np.nan)})
+    m = df[["code", "date"]].merge(lab, on=["code", "date"], how="left")
+    return m["y"].values, m["miss_ret"].values, m["ret"].values, m["hold_days"].values
+
+
 # ─────────────────────────── 모델·평가 ───────────────────────────
 def usable(tr, feats):
     """학습 구간에 값이 하나도 없는 지표는 제외 (모델 오류 방지)"""
@@ -410,6 +434,8 @@ def evaluate(te: pd.DataFrame, target: float, mode: str) -> dict:
         t["ev"] = t["p"] * (target - COST) + (1 - t["p"]) * (t["mm"] - COST)
     t = t.sort_values(["date", "ev"], ascending=[True, False])
     res = {"days": int(t["date"].nunique()), "all_hit": float(t["y"].mean()), "all_ret": float(t["ret"].mean())}
+    if "hold_days" in t:
+        res["hold_days10"] = float(t.groupby("date").head(10)["hold_days"].mean())
     try:
         res["auc"] = float(roc_auc_score(t["y"], t["p"]))
     except ValueError:
@@ -485,18 +511,39 @@ def main():
            [(f, s) for f in ("F1 +공시제목(현재)", "F5 전부") for s in strategies
             if s not in ("A2 +2%·못닿으면 모레시가(현재)", "B2 +2%·못닿으면 당일종가")]
 
+    import os
+    if os.environ.get("ROUND", "1") == "2":
+        fsets["F6 +공시원문+수급(저녁가능)"] = base + dtitle + DOC_FEATS + FLOW_FEATS
+        strategies.update({
+            "S3d5 3일안에 +5%·못닿으면 3일째 종가": (0.05, "S", 3),
+            "S5d5 5일안에 +5%·못닿으면 5일째 종가": (0.05, "S", 5),
+            "S5d3 5일안에 +3%·못닿으면 5일째 종가": (0.03, "S", 5),
+            "S5d8 5일안에 +8%·못닿으면 5일째 종가": (0.08, "S", 5),
+        })
+        plan = [("F6 +공시원문+수급(저녁가능)", "A2 +2%·못닿으면 모레시가(현재)"),
+                ("F6 +공시원문+수급(저녁가능)", "B2 +2%·못닿으면 당일종가")]
+        plan += [(f, s) for f in ("F1 +공시제목(현재)", "F6 +공시원문+수급(저녁가능)", "F5 전부")
+                 for s in ("S3d5 3일안에 +5%·못닿으면 3일째 종가", "S5d5 5일안에 +5%·못닿으면 5일째 종가",
+                           "S5d3 5일안에 +3%·못닿으면 5일째 종가", "S5d8 5일안에 +8%·못닿으면 5일째 종가")]
+
     dates = np.sort(df["date"].unique())
     periods = {"P1 최근": dates[-PERIOD - 2:-2], "P2 그전": dates[-2 * PERIOD - 2:-PERIOD - 2]}
     results = []
     for si, (fname, sname) in enumerate(plan, 1):
         target, mode, stop = strategies[sname]
-        y, missr, ret = make_labels(df, target, mode, stop)
-        d = df.assign(y=y, miss_ret=missr if mode != "C" else ret, ret=ret)
+        gap = GAP
+        if mode == "S":
+            y, missr, ret, hold = make_swing_labels(px, df, target, stop)
+            d = df.assign(y=y, miss_ret=missr, ret=ret, hold_days=hold)
+            gap = stop + 1
+        else:
+            y, missr, ret = make_labels(df, target, mode, stop)
+            d = df.assign(y=y, miss_ret=missr if mode != "C" else ret, ret=ret)
         d = d[d["y"].notna()]
         feats = fsets[fname]
         for pname, pdates in periods.items():
             p0 = pdates[0]
-            gap_cut = dates[max(0, np.searchsorted(dates, p0) - GAP)]
+            gap_cut = dates[max(0, np.searchsorted(dates, p0) - gap)]
             tr = d[d["date"] < gap_cut]
             te = d[d["date"].isin(pdates)].copy()
             if mode == "C":
@@ -513,10 +560,13 @@ def main():
             results.append(r)
             log(f"[{si}/{len(plan)}] {fname} | {sname} | {pname}: TOP10 평균 {r['top10_ret']*100:+.2f}% "
                 f"(도달 {r['top10_hit']*100:.1f}%), TOP5 {r['top5_ret']*100:+.2f}%, 전체 {r['all_ret']*100:+.2f}%, AUC {r['auc']:.3f}")
-            pd.DataFrame(results).to_csv(OUT / "results.csv", index=False)
+            pd.DataFrame(results).to_csv(OUT / ("results_round2.csv" if os.environ.get("ROUND") == "2" else "results.csv"), index=False)
 
     res = pd.DataFrame(results)
-    res.to_csv(OUT / "results.csv", index=False)
+    if os.environ.get("ROUND", "1") != "2":
+        res.to_csv(OUT / "results.csv", index=False)
+    if os.environ.get("ROUND", "1") == "2":
+        res.to_csv(OUT / "results_round2.csv", index=False)
     (OUT / "meta.json").write_text(json.dumps({
         "finished": datetime.now().isoformat(timespec="minutes"), "rows": len(df), "codes": len(codes),
         "coverage": cov, "periods": {k: [str(pd.Timestamp(v[0]).date()), str(pd.Timestamp(v[-1]).date())]
