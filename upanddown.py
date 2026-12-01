@@ -2,13 +2,20 @@
 """
 업앤다운 (Up & Down)
 ====================
-코스피 보통주 중 '다음 거래일에 종가가 오를 확률'이 높게 계산된 10개 종목을 뽑습니다.
+코스피 보통주 중 '내일 +2% 목표가 매도'에 성공할 가능성이 높은 10개 종목을 뽑습니다.
+
+매매 방식(이 방식 그대로 학습·검증합니다)
+  - 내일 시가에 산다 (전날 저녁 예약주문)
+  - 내일 장중에 시가 +2%에 닿으면 그 가격에 판다 (지정가 매도)
+  - 못 닿으면 모레 시가에 판다
+  - 세금·수수료(약 0.25%)를 빼고 계산한다
 
 동작 순서
   1) 네이버 금융에서 코스피 종목 목록과 종목별 일봉(약 600거래일)을 받습니다.
   2) 수익률·이동평균·거래량·변동성 등 지표를 계산합니다.
      호재 수집기(hojae.py)가 모은 DART 공시가 있으면 공시 지표(호재·악재·실적 등)도 더합니다.
-  3) 과거 데이터로 "다음날 오를까?"를 학습합니다 (Gradient Boosting).
+  3) 과거 데이터로 "내일 +2%에 닿을까?"와 "못 닿으면 얼마나 손익이 날까?"를 학습하고,
+     둘을 합친 '세금·수수료를 뺀 예상 수익' 순으로 순위를 매깁니다 (Gradient Boosting).
   4) 최근 120거래일로 백테스트(실전처럼 미래를 모르는 상태에서 검증)를 하고,
      그 결과로 확률을 보정합니다. 화면에 나오는 %는 이 보정된 값입니다.
      공시를 넣은 모델과 뺀 모델을 같은 기간으로 검증해 나란히 보여줍니다.
@@ -42,6 +49,8 @@ import hojae  # 호재 수집기 (같은 폴더의 hojae.py)
 # ─────────────────────────── 설정값 ───────────────────────────
 KST = ZoneInfo("Asia/Seoul")
 TOP_N = 10                  # 보여줄 종목 수
+TARGET = 0.02               # 목표 수익: 내일 시가 대비 +2%에 닿으면 매도
+COST = 0.0025               # 왕복 세금·수수료 (코스피 매도세 0.20% + 수수료 여유분)
 HISTORY_DAYS = 600          # 종목당 받아올 거래일 수
 TEST_DAYS = 120             # 백테스트 기간(거래일)
 MIN_TRADING_VALUE = 1e9     # 최근 20일 평균 거래대금 하한 (10억 원) — 거래가 너무 적은 종목 제외
@@ -357,14 +366,17 @@ def build_features(px: pd.DataFrame, dart: pd.DataFrame | None = None) -> pd.Dat
     last_brk = pos.where(brk).groupby(df["code"]).ffill()
     df["since_brk"] = (pos - last_brk).fillna(10**6)
 
-    # 정답(라벨): 다음 거래일 종가가 오늘보다 높으면 1
-    nxt = g["close"].shift(-1)
-    nvol = g["volume"].shift(-1)
+    # 정답(라벨): 내일 시가에 사서 장중 +2%에 닿으면 1, 못 닿으면 0 (모레 시가에 매도)
+    o1, h1, v1 = g["open"].shift(-1), g["high"].shift(-1), g["volume"].shift(-1)
+    o2, v2 = g["open"].shift(-2), g["volume"].shift(-2)
     df["next_date"] = g["date"].shift(-1)
-    df["next_ret"] = nxt / c - 1
-    ok = nxt.notna() & (nvol > 0) & (df["next_ret"].abs() <= MAX_ABS_RET)
-    df["y"] = np.where(ok, (nxt > c).astype(float), np.nan)
-    df.loc[~ok, "next_ret"] = np.nan
+    miss = o2 / o1 - 1
+    ok = (o1.notna() & o2.notna() & (v1 > 0) & (v2 > 0)
+          & ((o1 / c - 1).abs() <= MAX_ABS_RET) & (miss.abs() <= MAX_ABS_RET))
+    hit = h1 >= o1 * (1 + TARGET)
+    df["y"] = np.where(ok, hit.astype(float), np.nan)
+    df["miss_ret"] = np.where(ok & ~hit, miss, np.nan)                       # 못 닿았을 때 손익(비용 전)
+    df["strat_ret"] = np.where(ok, np.where(hit, TARGET, miss) - COST, np.nan)  # 실제 거래 손익(비용 후)
 
     # 공시 지표 (호재 수집기 데이터가 있을 때)
     if dart is not None and len(dart):
@@ -413,6 +425,35 @@ def make_model():
     )
 
 
+def make_reg():
+    from sklearn.ensemble import HistGradientBoostingRegressor
+
+    return HistGradientBoostingRegressor(
+        learning_rate=0.05, max_iter=200, max_leaf_nodes=31, min_samples_leaf=300,
+        l2_regularization=1.0, early_stopping=True, validation_fraction=0.1,
+        n_iter_no_change=20, random_state=42,
+    )
+
+
+class Predictor:
+    """두 모델: (1) +2% 도달 확률  (2) 못 닿았을 때 평균 손익 → 합쳐서 예상 수익"""
+
+    def __init__(self, feats: list[str]):
+        self.feats = feats
+
+    def fit(self, df: pd.DataFrame):
+        self.clf = make_model().fit(df[self.feats], df["y"])
+        m = df[df["y"] == 0]
+        self.reg = make_reg().fit(m[self.feats], m["miss_ret"].clip(-0.1, 0.1))
+        return self
+
+    def predict(self, df: pd.DataFrame) -> pd.DataFrame:
+        p = self.clf.predict_proba(df[self.feats])[:, 1]
+        m = self.reg.predict(df[self.feats])
+        ev = p * (TARGET - COST) + (1 - p) * (m - COST)
+        return pd.DataFrame({"p": p, "m": m, "ev": ev}, index=df.index)
+
+
 class Calibrator:
     """모델 점수를 '실제로 오른 비율'에 맞춰 보정 (Platt scaling: 부드럽고 순서를 유지)"""
 
@@ -449,11 +490,11 @@ def backtest(lab: pd.DataFrame, test_days: int, feats: list[str] = FEATURES, lab
     tr, te = lab[lab["date"] < start], lab[lab["date"] >= start].copy()
     log(f"백테스트{label}: 학습 {len(tr):,}행 / 검증 {len(te):,}행 ({test_days}거래일)")
 
-    m = make_model().fit(tr[feats], tr["y"])
-    te["p"] = m.predict_proba(te[feats])[:, 1]
+    pr = Predictor(feats).fit(tr)
+    te[["p", "m", "ev"]] = pr.predict(te)
 
-    top = te.sort_values(["date", "p"], ascending=[True, False]).groupby("date").head(TOP_N)
-    daily = top.groupby("date").agg(hit=("y", "mean"), ret=("next_ret", "mean"))
+    top = te.sort_values(["date", "ev"], ascending=[True, False]).groupby("date").head(TOP_N)
+    daily = top.groupby("date").agg(hit=("y", "mean"), ret=("strat_ret", "mean"))
     cal = Calibrator().fit(te["p"], te["y"])
     top_cal = cal.predict(top["p"])
 
@@ -468,13 +509,20 @@ def backtest(lab: pd.DataFrame, test_days: int, feats: list[str] = FEATURES, lab
         "days": int(test_days),
         "rows": int(len(te)),
         "base_rate": round(float(te["y"].mean()) * 100, 1),
-        "accuracy": round(float(((te["p"] > 0.5) == (te["y"] > 0.5)).mean()) * 100, 1),
         "auc": round(auc, 3),
         "top_hit": round(float(top["y"].mean()) * 100, 1),
         "top_pred": round(float(np.mean(top_cal)) * 100, 1),
-        "top_avg_ret": round(float(top["next_ret"].mean()) * 100, 2),
-        "all_avg_ret": round(float(te["next_ret"].mean()) * 100, 2),
-        "days_beat_half": round(float((daily["hit"] > 0.5).mean()) * 100, 1),
+        "top_avg_ret": round(float(top["strat_ret"].mean()) * 100, 2),
+        "all_avg_ret": round(float(te["strat_ret"].mean()) * 100, 2),
+        "top_miss_ret": round(float(top.loc[top["y"] == 0, "strat_ret"].mean()) * 100, 2),
+        "days_positive": round(float((daily["ret"] > 0).mean()) * 100, 1),
+        # 예상 수익이 플러스인 종목만 샀다면
+        "pos_per_day": round(float((top["ev"] > 0).sum()) / max(1, top["date"].nunique()), 1),
+        "pos_avg_ret": (round(float(top.loc[top["ev"] > 0, "strat_ret"].mean()) * 100, 2)
+                        if (top["ev"] > 0).sum() >= 30 else None),
+        "pos_hit": (round(float(top.loc[top["ev"] > 0, "y"].mean()) * 100, 1)
+                    if (top["ev"] > 0).sum() >= 30 else None),
+        "target": TARGET * 100, "cost": COST * 100,
     }
     return stats, cal
 
@@ -495,7 +543,7 @@ def event_stats(lab: pd.DataFrame, min_n: int = 30) -> dict:
         if len(sub) >= min_n:
             rows.append({"label": label, "tone": tone, "n": int(len(sub)),
                          "up": round(float(sub["y"].mean()) * 100, 1),
-                         "ret": round(float(sub["next_ret"].mean()) * 100, 2)})
+                         "ret": round(float(sub["strat_ret"].mean()) * 100, 2)})
     none = lab[lab["d_any"] == 0]
     return {
         "start": lab["date"].min().strftime("%Y-%m-%d"),
@@ -508,39 +556,42 @@ def event_stats(lab: pd.DataFrame, min_n: int = 30) -> dict:
 
 # ─────────────────────────── 추천 기록 ───────────────────────────
 def update_history(path: Path, px: pd.DataFrame, new_entry: dict) -> list:
+    """지난 추천을 실제 매매 방식대로 채점: 다음날 시가 매수 → 장중 +2% 닿으면 매도, 못 닿으면 다다음날 시가 매도"""
     hist = []
     if path.exists():
         try:
             hist = json.loads(path.read_text(encoding="utf-8"))
         except Exception:
             hist = []
-    closes = px.set_index(["code", "date"])["close"]
+    bars = px.set_index(["code", "date"])[["open", "high"]]
     cal = np.sort(px["date"].unique())
 
     for h in hist:
-        if h.get("result"):
-            continue
+        if h.get("result") or h.get("method") != "plus2":
+            continue   # 이미 채점됐거나 예전 방식(종가 상승) 기록
         base = pd.Timestamp(h["base_date"])
         later = cal[cal > np.datetime64(base)]
-        if not len(later):
-            continue
-        nd = pd.Timestamp(later[0])
-        items, rets = [], []
+        if len(later) < 2:
+            continue   # 다다음 거래일 시가가 나와야 채점 가능
+        d1, d2 = pd.Timestamp(later[0]), pd.Timestamp(later[1])
+        target, cost = h.get("target", TARGET * 100) / 100, h.get("cost", COST * 100) / 100
+        items, rets, hits = [], [], 0
         for p in h["picks"]:
             try:
-                c0, c1 = closes.loc[(p["code"], base)], closes.loc[(p["code"], nd)]
-                r = float(c1 / c0 - 1)
+                o1, h1 = bars.loc[(p["code"], d1)]
+                o2 = bars.loc[(p["code"], d2), "open"]
+                hit = bool(h1 >= o1 * (1 + target))
+                r = (target if hit else float(o2 / o1 - 1)) - cost
+                hits += hit
                 rets.append(r)
-                items.append({"code": p["code"], "ret": round(r * 100, 2)})
+                items.append({"code": p["code"], "hit": hit, "ret": round(r * 100, 2)})
             except KeyError:
-                items.append({"code": p["code"], "ret": None})
+                items.append({"code": p["code"], "hit": None, "ret": None})
         if rets:
             h["result"] = {
-                "next_date": nd.strftime("%Y-%m-%d"),
-                "up": int(sum(r > 0 for r in rets)),
-                "total": len(rets),
-                "avg_ret": round(float(np.mean(rets)) * 100, 2),
-                "items": items,
+                "next_date": d1.strftime("%Y-%m-%d"), "exit_date": d2.strftime("%Y-%m-%d"),
+                "hit": int(hits), "total": len(rets),
+                "avg_ret": round(float(np.mean(rets)) * 100, 2), "items": items,
             }
 
     # 가상 데이터 기록과 실제 기록이 섞이지 않게 정리
@@ -620,22 +671,22 @@ def main() -> int:
 
     # 3) 백테스트 + 확률 보정 (공시가 있으면 '공시 빼고' 모델도 같은 기간으로 검증해 비교)
     stats, cal = backtest(lab, TEST_DAYS, feats, " (공시 포함)" if use_dart else "")
-    log(f"백테스트 결과: 상위{TOP_N} 실제 상승비율 {stats['top_hit']}% "
-        f"(전체 평균 {stats['base_rate']}%), AUC {stats['auc']}")
+    log(f"백테스트 결과: 상위{TOP_N} +2% 도달 {stats['top_hit']}% (전체 {stats['base_rate']}%), "
+        f"1회 평균 {stats['top_avg_ret']:+.2f}% (전체 {stats['all_avg_ret']:+.2f}%), AUC {stats['auc']}")
     base_stats, ev = None, None
     if use_dart:
         base_stats, _ = backtest(lab, TEST_DAYS, FEATURES, " (공시 빼고)")
-        log(f"  공시 빼고: 상위{TOP_N} 실제 상승비율 {base_stats['top_hit']}%, AUC {base_stats['auc']}")
+        log(f"  공시 빼고: 상위{TOP_N} +2% 도달 {base_stats['top_hit']}%, 1회 평균 {base_stats['top_avg_ret']:+.2f}%")
         ev = event_stats(lab)
 
     # 4) 전체 데이터로 다시 학습 → 오늘 기준 예측
     log("최종 모델 학습 중…")
-    model = make_model().fit(lab[feats], lab["y"])
+    pr = Predictor(feats).fit(lab)
     today = feat[feat["date"] == latest_date].copy()
-    today["raw"] = model.predict_proba(today[feats])[:, 1]
+    today[["raw", "m", "ev"]] = pr.predict(today)
     today["prob"] = cal.predict(today["raw"])
     today = today.merge(names, on="code", how="left")
-    top = today.sort_values("raw", ascending=False).head(TOP_N)
+    top = today.sort_values("ev", ascending=False).head(TOP_N)
 
     # 오늘(직전 거래일 이후) 나온 종목별 공시 → 화면 배지용
     events: dict[str, list] = {}
@@ -654,8 +705,10 @@ def main() -> int:
             "rank": i,
             "code": r.code,
             "name": r.name if isinstance(r.name, str) else r.code,
-            "prob": round(float(r.prob) * 100, 1),
+            "prob": round(float(r.prob) * 100, 1),       # +2% 도달 확률 (보정)
             "raw": round(float(r.raw) * 100, 1),
+            "ev": round(float(r.ev) * 100, 2),            # 예상 수익 (세금·수수료 뺌)
+            "miss_avg": round(float(r.m - COST) * 100, 2),  # 못 닿았을 때 예상 손익
             "close": int(round(r.close)),
             "change": round(float(r.r1) * 100, 2),
             "vol_ratio": round(float(r.vr1), 2) if pd.notna(r.vr1) else None,
@@ -673,6 +726,8 @@ def main() -> int:
         "universe": int(len(today)),
         "market_breadth": round(float((today["r1"] > 0).mean()) * 100, 1),
         "avg_prob": round(float(today["prob"].mean()) * 100, 1),
+        "avg_ev": round(float(today["ev"].mean()) * 100, 2),
+        "strategy": {"method": "plus2", "target": TARGET * 100, "cost": COST * 100},
         "picks": picks,
         "backtest": stats,
         "backtest_base": base_stats,
@@ -684,9 +739,10 @@ def main() -> int:
 
     entry = {
         "base_date": result["base_date"],
-        "picks": [{"code": p["code"], "name": p["name"], "prob": p["prob"]} for p in picks],
+        "picks": [{"code": p["code"], "name": p["name"], "prob": p["prob"], "ev": p["ev"]} for p in picks],
         "result": None,
         "demo": bool(args.demo),
+        "method": "plus2", "target": TARGET * 100, "cost": COST * 100,
     }
     hist = update_history(hist_path, px, entry)
 
@@ -695,7 +751,7 @@ def main() -> int:
 
     log(f"완료 ({time.time() - t0:.0f}초) → {res_path}")
     for p in picks:
-        log(f"  {p['rank']:>2}. {p['name']}({p['code']})  {p['prob']}%")
+        log(f"  {p['rank']:>2}. {p['name']}({p['code']})  +2% 도달 {p['prob']}% · 예상 {p['ev']:+.2f}%")
     return 0
 
 
