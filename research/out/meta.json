@@ -1,5 +1,5 @@
 {
- "finished": "2026-12-01T13:21",
+ "finished": "2026-12-01T13:41",
  "rows": 194704,
  "codes": 738,
  "coverage": {
@@ -25,5 +25,5 @@
   "op_yoy": 2788,
   "total": 7588
  },
- "minutes": 23.4
+ "minutes": 5.1
 }
