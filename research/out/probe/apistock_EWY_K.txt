@@ -1,0 +1,4 @@
+STATUS 409
+URL https://api.stock.naver.com/stock/EWY.K/price?page=1&pageSize=60
+
+{"code":"StockConflict","message":null}

@@ -1,0 +1,256 @@
+<html>
+ <head> 
+  <meta content="gdi" http-equiv="X-UA-TextLayoutMetrics"> 
+  <meta content="text/html; charset=euc-kr" http-equiv="Content-Type"> 
+  <STYLE>
+.xforms * { font-family: 돋움체;}
+.xforms_title * { font-size: 13pt; padding : 0 0 10 0;}
+
+.xforms table {
+    font-size: 10px;
+    padding:0px;
+    border-collapse:collapse;
+    color: #3D3D3D;
+}
+.xforms td {
+    padding-left:0px;
+    padding-top:0px;
+    border-collapse:collapse;
+    line-height:22px;
+    color: #3D3D3D;
+    /*text-align:right;*/
+    vertical-align:middle;
+    border: 1px solid #7f7f7f;
+}
+
+.xforms span {
+    /*display: inline-block;*/
+    padding-left:3px;
+    padding-right: 1px;
+    line-height:22px;
+    padding-top:0px;
+    padding-bottom:0px;
+    text-align:left;
+    vertical-align:middle;
+    border: 0px solid #DBDBDB;
+}
+
+.xforms.img{
+    border : 0px;
+}
+
+.xforms a:link {
+
+    color: #194866;
+    text-decoration: none;
+}
+.xforms a:active {
+
+    color: #194866;
+    text-decoration: none;
+}
+.xforms a:visited {
+    color: #194866;
+    text-decoration: none;
+}
+
+.xforms A:hover {
+    color:008BE3;
+    text-decoration: none;
+}
+
+.xforms_input{
+    border: 0px solid #DBDBDB;
+    padding-left:3px;
+    padding-right: 1px;
+    height:22px;
+    padding-top:0px;
+    padding-bottom:0px;
+    text-align:left;
+}
+</STYLE> 
+  <title>방림/매출액또는손익구조30%(대규모법인은15%)이상변경/(2026.12.01)매출액또는손익구조30%(대규모법인은15%)이상변경</title> 
+ </head> 
+ <body> 
+  <div class="xforms"> 
+   <div> 
+    <span class="noprint" style="display:none;width:600px;font-size:10pt;"> </span> 
+    <div class="xforms_title"> 
+     <div> 
+      <span style="width:600px;font-weight:bold;text-align:center;">매출액 또는 손익구조 30%(대규모법인 15%)이상 변경</span> 
+     </div> 
+    </div> 
+    <span class="noprint" style="display:none;width:600px;font-size:10pt;"> </span> 
+    <table border="1" bordercolordark="white" bordercolorlight="#666666" cellpadding="1" cellspacing="0" id="XFormD50_Form0_Table1" style="margin:0px 0px 20px 0px;width:602px;font-size:10pt;border:1px solid #7f7f7f;"> 
+     <tbody> 
+      <tr> 
+       <td colspan="7" width="602"> <span style="width:602px;font-size:10pt;">※ 동 정보는 동사가 작성한 결산자료로서, 외부감사인의 감사결과 수치가 변경 될 수 있으므로 추후 「감사보고서 제출」공시를 반드시 확인하여 주시기 바랍니다.</span> </td> 
+      </tr> 
+      <tr> 
+       <td colspan="2" width="191"> <span style="width:191px;font-size:10pt;">1. 재무제표의 종류</span> </td> 
+       <td colspan="5" width="411"> <span class="xforms_input" style="width:411px;font-size:10pt;">연결</span> </td> 
+      </tr> 
+      <tr> 
+       <td colspan="2" width="191"> <span style="width:191px;font-size:10pt;">2. 결산기간</span> </td> 
+       <td colspan="2" width="176"> <span style="width:176px;font-size:10pt;text-align:center;">당해사업연도</span> </td> 
+       <td colspan="3" width="235"> <span style="width:235px;font-size:10pt;text-align:center;">직전사업연도</span> </td> 
+      </tr> 
+      <tr> 
+       <td colspan="2" width="191"> <span style="width:191px;font-size:10pt;">- 시작일</span> </td> 
+       <td colspan="2" width="176"> <span class="xforms_input" style="width:176px;font-size:10pt;">2025-10-01</span> </td> 
+       <td colspan="3" width="235"> <span class="xforms_input" style="width:235px;font-size:10pt;">2024-10-01</span> </td> 
+      </tr> 
+      <tr> 
+       <td colspan="2" width="191"> <span style="width:191px;font-size:10pt;">- 종료일</span> </td> 
+       <td colspan="2" width="176"> <span class="xforms_input" style="width:176px;font-size:10pt;">2026-09-30</span> </td> 
+       <td colspan="3" width="235"> <span class="xforms_input" style="width:235px;font-size:10pt;">2025-09-30</span> </td> 
+      </tr> 
+      <tr> 
+       <td colspan="2" width="191"> <span style="width:191px;font-size:10pt;">3. 매출액 또는 손익구조 변동내용(단위:천원)</span> </td> 
+       <td width="88"> <span style="width:88px;font-size:10pt;text-align:center;">당해사업연도</span> </td> 
+       <td width="88"> <span style="width:88px;font-size:10pt;text-align:center;">직전사업연도</span> </td> 
+       <td width="85"> <span style="width:85px;font-size:10pt;text-align:center;">증감금액</span> </td> 
+       <td width="68"> <span style="width:68px;font-size:10pt;text-align:center;">증감비율(%)</span> </td> 
+       <td width="82"> <span style="width:82px;font-size:10pt;text-align:center;">흑자적자전환여부</span> </td> 
+      </tr> 
+      <tr> 
+       <td colspan="2" width="191"> <span style="width:191px;font-size:10pt;">- 매출액</span> </td> 
+       <td width="88"> <span class="xforms_input" style="width:88px;font-size:10pt;text-align:right;">122,352,529</span> </td> 
+       <td width="88"> <span class="xforms_input" style="width:88px;font-size:10pt;text-align:right;">116,447,432</span> </td> 
+       <td width="85"> <span class="xforms_input" style="width:85px;font-size:10pt;text-align:right;">5,905,097</span> </td> 
+       <td width="68"> <span class="xforms_input" style="width:68px;font-size:10pt;text-align:right;">5.07</span> </td> 
+       <td width="82"> <span class="xforms_input" style="width:82px;font-size:10pt;">-</span> </td> 
+      </tr> 
+      <tr> 
+       <td colspan="2" width="191"> <span style="width:191px;font-size:10pt;">- 영업이익</span> </td> 
+       <td width="88"> <span class="xforms_input" style="width:88px;font-size:10pt;text-align:right;">547,501</span> </td> 
+       <td width="88"> <span class="xforms_input" style="width:88px;font-size:10pt;text-align:right;">1,808,777</span> </td> 
+       <td width="85"> <span class="xforms_input" style="width:85px;font-size:10pt;text-align:right;">-1,261,276</span> </td> 
+       <td width="68"> <span class="xforms_input" style="width:68px;font-size:10pt;text-align:right;">-69.73</span> </td> 
+       <td width="82"> <span class="xforms_input" style="width:82px;font-size:10pt;">-</span> </td> 
+      </tr> 
+      <tr> 
+       <td colspan="2" width="191"> <span style="width:191px;font-size:10pt;">- 법인세비용차감전계속사업이익</span> </td> 
+       <td width="88"> <span class="xforms_input" style="width:88px;font-size:10pt;text-align:right;">4,646,077</span> </td> 
+       <td width="88"> <span class="xforms_input" style="width:88px;font-size:10pt;text-align:right;">10,153,856</span> </td> 
+       <td width="85"> <span class="xforms_input" style="width:85px;font-size:10pt;text-align:right;">-5,507,779</span> </td> 
+       <td width="68"> <span class="xforms_input" style="width:68px;font-size:10pt;text-align:right;">-54.24</span> </td> 
+       <td width="82"> <span class="xforms_input" style="width:82px;font-size:10pt;">-</span> </td> 
+      </tr> 
+      <tr> 
+       <td colspan="2" width="191"> <span style="width:191px;font-size:10pt;">- 당기순이익</span> </td> 
+       <td width="88"> <span class="xforms_input" style="width:88px;font-size:10pt;text-align:right;">3,279,927</span> </td> 
+       <td width="88"> <span class="xforms_input" style="width:88px;font-size:10pt;text-align:right;">6,511,313</span> </td> 
+       <td width="85"> <span class="xforms_input" style="width:85px;font-size:10pt;text-align:right;">-3,231,386</span> </td> 
+       <td width="68"> <span class="xforms_input" style="width:68px;font-size:10pt;text-align:right;">-49.63</span> </td> 
+       <td width="82"> <span class="xforms_input" style="width:82px;font-size:10pt;">-</span> </td> 
+      </tr> 
+      <tr> 
+       <td colspan="2" width="191"> <span style="width:191px;font-size:10pt;">- 대규모법인여부</span> </td> 
+       <td colspan="5" width="411"> <span class="xforms_input" style="width:411px;font-size:10pt;">미해당</span> </td> 
+      </tr> 
+      <tr> 
+       <td colspan="2" width="191"> <span style="width:191px;font-size:10pt;">4. 재무현황(단위:천원)</span> </td> 
+       <td colspan="2" width="176"> <span style="width:176px;font-size:10pt;text-align:center;">당해사업연도</span> </td> 
+       <td colspan="3" width="235"> <span style="width:235px;font-size:10pt;text-align:center;">직전사업연도</span> </td> 
+      </tr> 
+      <tr> 
+       <td colspan="2" width="191"> <span style="width:191px;font-size:10pt;">- 자산총계</span> </td> 
+       <td colspan="2" width="176"> <span class="xforms_input" style="width:176px;font-size:10pt;text-align:right;">239,969,625</span> </td> 
+       <td colspan="3" width="235"> <span class="xforms_input" style="width:235px;font-size:10pt;text-align:right;">228,989,058</span> </td> 
+      </tr> 
+      <tr> 
+       <td colspan="2" width="191"> <span style="width:191px;font-size:10pt;">- 부채총계</span> </td> 
+       <td colspan="2" width="176"> <span class="xforms_input" style="width:176px;font-size:10pt;text-align:right;">60,880,658</span> </td> 
+       <td colspan="3" width="235"> <span class="xforms_input" style="width:235px;font-size:10pt;text-align:right;">48,420,749</span> </td> 
+      </tr> 
+      <tr> 
+       <td colspan="2" width="191"> <span style="width:191px;font-size:10pt;">- 자본총계</span> </td> 
+       <td colspan="2" width="176"> <span class="xforms_input" style="width:176px;font-size:10pt;text-align:right;">179,088,966</span> </td> 
+       <td colspan="3" width="235"> <span class="xforms_input" style="width:235px;font-size:10pt;text-align:right;">180,568,309</span> </td> 
+      </tr> 
+      <tr> 
+       <td colspan="2" width="191"> <span style="width:191px;font-size:10pt;">- 자본금</span> </td> 
+       <td colspan="2" width="176"> <span class="xforms_input" style="width:176px;font-size:10pt;text-align:right;">21,157,045</span> </td> 
+       <td colspan="3" width="235"> <span class="xforms_input" style="width:235px;font-size:10pt;text-align:right;">21,157,045</span> </td> 
+      </tr> 
+      <tr> 
+       <td colspan="2" width="191"> <span style="width:191px;font-size:10pt;">- 자본잠식률(%) =〔(자본금-자본총계)/자본금〕×100</span> </td> 
+       <td colspan="2" width="176"> <span class="xforms_input" style="width:176px;font-size:10pt;text-align:right;">-</span> </td> 
+       <td colspan="3" width="235"> <span class="xforms_input" style="width:235px;font-size:10pt;text-align:right;">-</span> </td> 
+      </tr> 
+      <tr> 
+       <td colspan="2" width="191"> <span style="width:191px;font-size:10pt;">5. 매출액 또는 손익구조 변동 주요원인</span> </td> 
+       <td colspan="5" width="411"> <span class="xforms_input" style="width:411px;font-size:10pt;">- 전방산업 부진으로 인한 오더 감소와 물류비 및 공급처 인건비 상승으로 인한 부재료비 증가 등으로 영업이익률 하락 <br xmlns:java="http://xml.apache.org/xalan/java">- 원달러 환율 하락에 따른 달러자산(예금,채권) 평가손실 증가 등으로 당기순이익 감소</span> </td> 
+      </tr> 
+      <tr> 
+       <td colspan="2" width="191"> <span style="width:191px;font-size:10pt;">6. 이사회결의일(결정일)</span> </td> 
+       <td colspan="5" width="411"> <span class="xforms_input" style="width:411px;font-size:10pt;">2026-12-01</span> </td> 
+      </tr> 
+      <tr> 
+       <td rowspan="2" width="93"> <span style="width:93px;font-size:10pt;">- 독립(사외)이사* 참석여부</span> </td> 
+       <td width="98"> <span style="width:98px;font-size:10pt;text-align:center;">참석(명)</span> </td> 
+       <td colspan="5" width="411"> <span class="xforms_input" style="width:411px;font-size:10pt;text-align:right;">1</span> </td> 
+      </tr> 
+      <tr> 
+       <td width="98"> <span style="width:98px;font-size:10pt;text-align:center;">불참(명)</span> </td> 
+       <td colspan="5" width="411"> <span class="xforms_input" style="width:411px;font-size:10pt;text-align:right;">0</span> </td> 
+      </tr> 
+      <tr> 
+       <td colspan="2" width="191"> <span style="width:191px;font-size:10pt;">- 감사(독립(사외)이사가 아닌 감사위원) 참석여부</span> </td> 
+       <td colspan="5" width="411"> <span class="xforms_input" style="width:411px;font-size:10pt;">참석</span> </td> 
+      </tr> 
+      <tr> 
+       <td colspan="7" width="602"> <span style="width:602px;font-size:10pt;">7. 기타 투자판단과 관련한 중요사항</span> </td> 
+      </tr> 
+      <tr> 
+       <td colspan="7" width="602"> <span class="xforms_input" style="width:602px;font-size:10pt;">- 당기 중 종속회사의 처분으로 인하여 중단영업손익을 계상하였으며, 비교표시되는 전기손익계산서를 재작성하였습니다. <br xmlns:java="http://xml.apache.org/xalan/java">- 상기 실적은 감사전 연결재무제표로 외부감사인의 회계감사과정에서 변경될 수 있습니다.</span> </td> 
+      </tr> 
+      <tr> 
+       <td width="93"> <span style="width:93px;font-size:10pt;">※ 관련공시</span> </td> 
+       <td colspan="6" width="509"> <span class="xforms_input" style="width:509px;font-size:10pt;">-</span> </td> 
+      </tr> 
+     </tbody> 
+    </table> 
+    <span class="noprint" style="display:none;width:600px;font-size:10pt;"> </span> 
+    <div id="LIB_L9034" style="width:600px;font-size:10pt;;padding:0 0 20 0"> 
+     <div> 
+      <div> 
+       <span style="width:600px;font-size:11pt;font-weight:bold;">[지배회사의 추가공시사항]</span> 
+       <table border="1" bordercolordark="white" bordercolorlight="#666666" cellpadding="1" cellspacing="0" id="XFormG1_Form0_Table0" style="margin:0px 0px 20px 0px;width:597px;font-size:10pt;border:1px solid #7f7f7f;"> 
+        <tbody> 
+         <tr> 
+          <td width="190"> <span style="width:190px;font-size:10pt;text-align:center;">구분</span> </td> 
+          <td width="109"> <span style="width:109px;font-size:10pt;text-align:center;">재무제표</span> </td> 
+          <td width="149"> <span style="width:149px;font-size:10pt;text-align:center;">당해 사업연도</span> </td> 
+          <td width="149"> <span style="width:149px;font-size:10pt;text-align:center;">직전 사업연도</span> </td> 
+         </tr> 
+         <tr> 
+          <td width="190"> <span style="width:190px;font-size:10pt;">비지배지분 제외 자본총계(단위 : 천원)</span> </td> 
+          <td width="109"> <span style="width:109px;font-size:10pt;text-align:center;">연결</span> </td> 
+          <td width="149"> <span class="xforms_input" style="width:149px;font-size:10pt;text-align:right;">179,088,966</span> </td> 
+          <td width="149"> <span class="xforms_input" style="width:149px;font-size:10pt;text-align:right;">180,203,818</span> </td> 
+         </tr> 
+         <tr> 
+          <td width="190"> <span style="width:190px;font-size:10pt;">자본잠식률(%) =〔(자본금-자본총계˚)/자본금〕×100 (˚비지배지분은 제외)</span> </td> 
+          <td width="109"> <span style="width:109px;font-size:10pt;text-align:center;">연결</span> </td> 
+          <td width="149"> <span class="xforms_input" style="width:149px;font-size:10pt;text-align:right;">-</span> </td> 
+          <td width="149"> <span class="xforms_input" style="width:149px;font-size:10pt;text-align:right;">-</span> </td> 
+         </tr> 
+         <tr> 
+          <td width="190"> <span style="width:190px;font-size:10pt;">매출액(단위:천원)</span> </td> 
+          <td width="109"> <span style="width:109px;font-size:10pt;text-align:center;">별도</span> </td> 
+          <td width="149"> <span class="xforms_input" style="width:149px;font-size:10pt;text-align:right;">78,139,175</span> </td> 
+          <td width="149"> <span class="xforms_input" style="width:149px;font-size:10pt;text-align:right;">78,900,680</span> </td> 
+         </tr> 
+        </tbody> 
+       </table> 
+      </div> 
+     </div> 
+    </div> 
+    <span class="noprint" style="display:none;width:600px;font-size:10pt;"> </span> 
+    <span class="noprint" style="display:none;width:600px;font-size:10pt;"> </span> 
+   </div> 
+  </div>  
+ </body>
+</html>

@@ -1,0 +1,7 @@
+STATUS 200
+URL https://fchart.stock.naver.com/sise.nhn?symbol=EWY&timeframe=day&count=10&requestType=0
+
+
+
+<?xml version="1.0" encoding="EUC-KR" ?>
+<protocol />

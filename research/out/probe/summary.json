@@ -1,0 +1,140 @@
+[
+ {
+  "name": "frgn_html_p1",
+  "status": 200,
+  "len": 89871
+ },
+ {
+  "name": "frgn_html_p30",
+  "status": 200,
+  "len": 89871
+ },
+ {
+  "name": "trend_api",
+  "status": 200,
+  "len": 20783
+ },
+ {
+  "name": "trend_api2",
+  "status": 200,
+  "len": 20696
+ },
+ {
+  "name": "investor_api",
+  "status": 404,
+  "len": 4115
+ },
+ {
+  "name": "worldday_NAS_IXIC",
+  "status": 200,
+  "len": 1453
+ },
+ {
+  "name": "worldday_NAS_IXIC_p40",
+  "status": 200,
+  "len": 1436
+ },
+ {
+  "name": "worldday_NAS_SOX",
+  "status": 200,
+  "len": 1316
+ },
+ {
+  "name": "worldday_NAS_SOX_p40",
+  "status": 200,
+  "len": 1304
+ },
+ {
+  "name": "worldday_SPI_SPX",
+  "status": 200,
+  "len": 1401
+ },
+ {
+  "name": "worldday_SPI_SPX_p40",
+  "status": 200,
+  "len": 1391
+ },
+ {
+  "name": "apiindex_IXIC",
+  "status": 200,
+  "len": 35247
+ },
+ {
+  "name": "apiindex_SOX",
+  "status": 200,
+  "len": 35125
+ },
+ {
+  "name": "apiindex_INX",
+  "status": 200,
+  "len": 34731
+ },
+ {
+  "name": "apistock_EWY",
+  "status": 200,
+  "len": 32806
+ },
+ {
+  "name": "apistock_EWY_K",
+  "status": 409,
+  "len": 39
+ },
+ {
+  "name": "apistock_EWY_O",
+  "status": 409,
+  "len": 39
+ },
+ {
+  "name": "fx_html_p1",
+  "status": 410,
+  "len": 1507
+ },
+ {
+  "name": "fx_html_p60",
+  "status": 410,
+  "len": 1507
+ },
+ {
+  "name": "fx_api",
+  "status": 200,
+  "len": 15940
+ },
+ {
+  "name": "fchart_ewy",
+  "status": 200,
+  "len": 55
+ },
+ {
+  "kind": "earn",
+  "rcept_no": "20261201800869",
+  "report_nm": "연결재무제표기준영업(잠정)실적(공정공시)",
+  "status": 200,
+  "ctype": "application/x-msdownload;charset=UTF-8",
+  "bytes": 3269,
+  "files": [
+   "20261201800869.xml"
+  ]
+ },
+ {
+  "kind": "earn2",
+  "rcept_no": "20261201800584",
+  "report_nm": "매출액또는손익구조30%(대규모법인은15%)이상변경",
+  "status": 200,
+  "ctype": "application/x-msdownload;charset=UTF-8",
+  "bytes": 2868,
+  "files": [
+   "20261201800584.xml"
+  ]
+ },
+ {
+  "kind": "contract",
+  "rcept_no": "20261201800196",
+  "report_nm": "단일판매ㆍ공급계약체결",
+  "status": 200,
+  "ctype": "application/x-msdownload;charset=UTF-8",
+  "bytes": 1830,
+  "files": [
+   "20261201800196.xml"
+  ]
+ }
+]

@@ -1,0 +1,55 @@
+STATUS 410
+URL https://finance.naver.com/marketindex/exchangeDailyQuote.naver?marketindexCd=FX_USDKRW&page=60
+
+<html lang='ko'>
+<head>
+<title>Npay 증권</title>
+<meta http-equiv='Content-Type' content='text/html; charset=euc-kr'>
+<meta http-equiv="Content-Script-Type" content="text/javascript">
+<meta http-equiv="Content-Style-Type" content="text/css">
+<link rel="stylesheet" type="text/css" href="https://ssl.pstatic.net/imgstock/static.pc/20261118221851/css/finance.css">
+
+
+</head>
+<body>
+<div class="section_exchange section_today">
+	<h3 class="h_today"><span>일별 환율</span></h3>
+	<table border="1" class="tbl_exchange today" summary="일별 환율 리스트">
+	<caption>일별 환율</caption>
+	<colgroup>
+		<col width="100" />
+		<col width="90" />
+		<col width="90" />
+		<col width="105" />
+		<col width="105" />
+		<col width="105" />
+		<col width="78" />
+	</colgroup>
+	<thead>
+	<tr>
+		<th rowspan="2" class="th_today1"><span>날짜</span></th>
+		<th rowspan="2" class="th_today2"><span>매매기준율</span></th>
+		<th rowspan="2" class="th_today3"><span>전일대비</span></th>
+		<th colspan="2" class="th_today4"><span>현찰</span></th>
+		<th colspan="2" class="th_today5"><span>송금</span></th>
+	</tr>
+	<tr>
+		<th class="th_today9"><span>사실 때 </span></th>
+		<th class="th_today10"><span>파실 때 </span></th>
+		<th class="th_today11"><span>보내실 때 </span></th>
+		<th class="th_today12"><span>받으실 때</span></th>
+	</tr>
+	</thead>
+	<tbody>
+
+	
+		<tr><td colspan="7" style="text-align:center; padding:24px 0; color:#666;">이 페이지는 더 이상 제공되지 않습니다. <a href="https://stock.naver.com/" target="_blank">Npay 증권 바로가기</a></td></tr>
+	
+	
+
+	</tbody>
+	</table>
+
+</div>
+</body>
+</html>
