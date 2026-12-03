@@ -328,7 +328,65 @@
     "ev": 0.15
    }
   ],
-  "result": null,
+  "result": {
+   "next_date": "2026-12-02",
+   "exit_date": "2026-12-03",
+   "hit": 6,
+   "total": 10,
+   "avg_ret": 0.04,
+   "items": [
+    {
+     "code": "014990",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "090460",
+     "hit": false,
+     "ret": -3.8
+    },
+    {
+     "code": "029460",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "003570",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "005690",
+     "hit": false,
+     "ret": -0.36
+    },
+    {
+     "code": "002990",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "298050",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "192820",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "302440",
+     "hit": false,
+     "ret": -1.26
+    },
+    {
+     "code": "033240",
+     "hit": false,
+     "ret": -4.72
+    }
+   ]
+  },
   "demo": false,
   "method": "plus2",
   "target": 2.0,
@@ -396,6 +454,76 @@
     "name": "대동",
     "prob": 52.2,
     "ev": -0.02
+   }
+  ],
+  "result": null,
+  "demo": false,
+  "method": "plus2",
+  "target": 2.0,
+  "cost": 0.25
+ },
+ {
+  "base_date": "2026-12-03",
+  "picks": [
+   {
+    "code": "047810",
+    "name": "한국항공우주",
+    "prob": 72.7,
+    "ev": 1.04
+   },
+   {
+    "code": "042660",
+    "name": "한화오션",
+    "prob": 75.3,
+    "ev": 1.01
+   },
+   {
+    "code": "484870",
+    "name": "엠앤씨솔루션",
+    "prob": 75.7,
+    "ev": 0.99
+   },
+   {
+    "code": "053690",
+    "name": "한미글로벌",
+    "prob": 69.4,
+    "ev": 0.96
+   },
+   {
+    "code": "097230",
+    "name": "HJ중공업",
+    "prob": 69.1,
+    "ev": 0.96
+   },
+   {
+    "code": "078930",
+    "name": "GS",
+    "prob": 72.6,
+    "ev": 0.94
+   },
+   {
+    "code": "298050",
+    "name": "HS효성첨단소재",
+    "prob": 66.6,
+    "ev": 0.93
+   },
+   {
+    "code": "012450",
+    "name": "한화에어로스페이스",
+    "prob": 74.1,
+    "ev": 0.93
+   },
+   {
+    "code": "100090",
+    "name": "SK오션플랜트",
+    "prob": 67.8,
+    "ev": 0.9
+   },
+   {
+    "code": "077970",
+    "name": "STX엔진",
+    "prob": 74.2,
+    "ev": 0.9
    }
   ],
   "result": null,

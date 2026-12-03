@@ -1,103 +1,159 @@
 {
  "enabled": true,
  "demo": false,
- "updated_at": "2026-12-02T23:50+09:00",
+ "updated_at": "2026-12-03T20:52+09:00",
  "coverage_start": "2024-06-14",
- "date": "2026-12-02",
+ "date": "2026-12-03",
  "items": [
   {
-   "code": "014790",
-   "name": "HL D&I",
-   "category": "공급계약",
-   "tone": 1,
-   "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202800252"
-  },
-  {
-   "code": "060980",
-   "name": "HL홀딩스",
+   "code": "009540",
+   "name": "HD한국조선해양",
    "category": "공급계약",
    "tone": 1,
    "title": "단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202800268"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800468"
   },
   {
-   "code": "456040",
-   "name": "OCI",
-   "category": "공급계약",
-   "tone": 1,
-   "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202800197"
-  },
-  {
-   "code": "010060",
-   "name": "OCI홀딩스",
+   "code": "267250",
+   "name": "HD현대",
    "category": "공급계약",
    "tone": 1,
    "title": "단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202800215"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800487"
   },
   {
-   "code": "004960",
-   "name": "한신공영",
+   "code": "336260",
+   "name": "두산퓨얼셀",
    "category": "공급계약",
    "tone": 1,
    "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202800465"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800095"
   },
   {
-   "code": "100840",
-   "name": "SNT에너지",
-   "category": "계약해지",
-   "tone": -1,
-   "title": "주요사항보고서(자기주식취득신탁계약해지결정)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000353"
+   "code": "062040",
+   "name": "산일전기",
+   "category": "공급계약",
+   "tone": 1,
+   "title": "단일판매ㆍ공급계약체결",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800226"
   },
   {
-   "code": "036530",
-   "name": "SNT홀딩스",
-   "category": "계약해지",
-   "tone": -1,
-   "title": "주요사항보고서(자기주식취득신탁계약해지결정)(자회사의 주요경영사항)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202800633"
+   "code": "028050",
+   "name": "삼성E&A",
+   "category": "공급계약",
+   "tone": 1,
+   "title": "단일판매ㆍ공급계약체결",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800117"
   },
   {
-   "code": "066970",
-   "name": "엘앤에프",
-   "category": "사채발행",
-   "tone": -1,
-   "title": "주요사항보고서(전환사채권발행결정)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000440"
+   "code": "281820",
+   "name": "케이씨텍",
+   "category": "공급계약",
+   "tone": 1,
+   "title": "단일판매ㆍ공급계약체결",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800461"
+  },
+  {
+   "code": "272210",
+   "name": "한화시스템",
+   "category": "공급계약",
+   "tone": 1,
+   "title": "단일판매ㆍ공급계약체결",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800125"
+  },
+  {
+   "code": "014130",
+   "name": "한익스프레스",
+   "category": "무상증자",
+   "tone": 1,
+   "title": "주요사항보고서(무상증자결정)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000093"
+  },
+  {
+   "code": "012800",
+   "name": "대창",
+   "category": "자사주매입",
+   "tone": 1,
+   "title": "주요사항보고서(자기주식취득결정)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000165"
   },
   {
    "code": "021050",
    "name": "서원",
+   "category": "자사주매입",
+   "tone": 1,
+   "title": "주요사항보고서(자기주식취득결정)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000158"
+  },
+  {
+   "code": "023150",
+   "name": "MH에탄올",
    "category": "소송·위험",
    "tone": -1,
    "title": "투자유의안내 (관리종목지정 우려 예고)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202800619"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800770"
   },
   {
-   "code": "114090",
-   "name": "GKL",
-   "category": "실적",
-   "tone": 0,
-   "title": "영업(잠정)실적(공정공시)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202800313"
+   "code": "118000",
+   "name": "메타케어",
+   "category": "소송·위험",
+   "tone": -1,
+   "title": "투자유의안내 (관리종목지정 우려 예고)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800684"
   },
   {
-   "code": "034230",
-   "name": "파라다이스",
-   "category": "실적",
-   "tone": 0,
-   "title": "연결재무제표기준영업(잠정)실적(공정공시)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202800363"
+   "code": "007120",
+   "name": "미래아이앤지",
+   "category": "소송·위험",
+   "tone": -1,
+   "title": "주요사항보고서(소송등의제기)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000356"
+  },
+  {
+   "code": "066970",
+   "name": "엘앤에프",
+   "category": "소송·위험",
+   "tone": -1,
+   "title": "불성실공시법인지정예고",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800778"
+  },
+  {
+   "code": "365550",
+   "name": "ESR켄달스퀘어리츠",
+   "category": "유상증자",
+   "tone": -1,
+   "title": "유상증자결정(종속회사의주요경영사항)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800459"
+  },
+  {
+   "code": "007460",
+   "name": "에이프로젠",
+   "category": "유상증자",
+   "tone": -1,
+   "title": "주요사항보고서(유상증자결정)(자회사의 주요경영사항)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203800651"
+  },
+  {
+   "code": "003060",
+   "name": "에이프로젠바이오로직스",
+   "category": "유상증자",
+   "tone": -1,
+   "title": "주요사항보고서(유상증자결정)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000419"
+  },
+  {
+   "code": "000120",
+   "name": "CJ대한통운",
+   "category": "자사주처분",
+   "tone": -1,
+   "title": "주요사항보고서(자기주식처분결정)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000358"
   }
  ],
  "counts": {
-  "pos": 5,
-  "neg": 4,
-  "earn": 2,
-  "all": 45
+  "pos": 10,
+  "neg": 8,
+  "earn": 0,
+  "all": 51
  }
 }
