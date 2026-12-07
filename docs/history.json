@@ -584,7 +584,65 @@
     "ev": 0.9
    }
   ],
-  "result": null,
+  "result": {
+   "next_date": "2026-12-04",
+   "exit_date": "2026-12-07",
+   "hit": 4,
+   "total": 10,
+   "avg_ret": -3.14,
+   "items": [
+    {
+     "code": "047810",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "042660",
+     "hit": false,
+     "ret": -6.61
+    },
+    {
+     "code": "484870",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "053690",
+     "hit": false,
+     "ret": -3.82
+    },
+    {
+     "code": "097230",
+     "hit": false,
+     "ret": -9.76
+    },
+    {
+     "code": "078930",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "298050",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "012450",
+     "hit": false,
+     "ret": -4.95
+    },
+    {
+     "code": "100090",
+     "hit": false,
+     "ret": -4.88
+    },
+    {
+     "code": "077970",
+     "hit": false,
+     "ret": -8.35
+    }
+   ]
+  },
   "demo": false,
   "method": "plus2",
   "target": 2.0,
@@ -652,6 +710,76 @@
     "name": "하이브",
     "prob": 52.9,
     "ev": -0.13
+   }
+  ],
+  "result": null,
+  "demo": false,
+  "method": "plus2",
+  "target": 2.0,
+  "cost": 0.25
+ },
+ {
+  "base_date": "2026-12-07",
+  "picks": [
+   {
+    "code": "004100",
+    "name": "태양금속",
+    "prob": 48.7,
+    "ev": 0.14
+   },
+   {
+    "code": "035720",
+    "name": "카카오",
+    "prob": 37.0,
+    "ev": 0.13
+   },
+   {
+    "code": "000400",
+    "name": "롯데손해보험",
+    "prob": 37.5,
+    "ev": 0.13
+   },
+   {
+    "code": "068270",
+    "name": "셀트리온",
+    "prob": 38.6,
+    "ev": 0.1
+   },
+   {
+    "code": "323410",
+    "name": "카카오뱅크",
+    "prob": 35.5,
+    "ev": 0.08
+   },
+   {
+    "code": "090430",
+    "name": "아모레퍼시픽",
+    "prob": 41.7,
+    "ev": 0.08
+   },
+   {
+    "code": "033780",
+    "name": "KT&G",
+    "prob": 29.4,
+    "ev": 0.08
+   },
+   {
+    "code": "003230",
+    "name": "삼양식품",
+    "prob": 41.6,
+    "ev": 0.06
+   },
+   {
+    "code": "008700",
+    "name": "아남전자",
+    "prob": 47.7,
+    "ev": 0.05
+   },
+   {
+    "code": "055550",
+    "name": "신한지주",
+    "prob": 35.8,
+    "ev": 0.04
    }
   ],
   "result": null,

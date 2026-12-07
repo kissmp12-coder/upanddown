@@ -1,111 +1,87 @@
 {
  "enabled": true,
  "demo": false,
- "updated_at": "2026-12-04T22:49+09:00",
+ "updated_at": "2026-12-07T19:45+09:00",
  "coverage_start": "2024-06-14",
- "date": "2026-12-04",
+ "date": "2026-12-07",
  "items": [
   {
-   "code": "000210",
-   "name": "DL",
+   "code": "064400",
+   "name": "LG씨엔에스",
+   "category": "공급계약",
+   "tone": 1,
+   "title": "단일판매ㆍ공급계약체결",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207800394"
+  },
+  {
+   "code": "100840",
+   "name": "SNT에너지",
+   "category": "공급계약",
+   "tone": 1,
+   "title": "단일판매ㆍ공급계약체결",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207800217"
+  },
+  {
+   "code": "036530",
+   "name": "SNT홀딩스",
    "category": "공급계약",
    "tone": 1,
    "title": "단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204800331"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207800227"
   },
   {
-   "code": "375500",
-   "name": "DL이앤씨",
+   "code": "004440",
+   "name": "삼일씨엔에스",
    "category": "공급계약",
    "tone": 1,
    "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204800323"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207800773"
   },
   {
-   "code": "006120",
-   "name": "SK디스커버리",
+   "code": "002020",
+   "name": "코오롱",
    "category": "공급계약",
    "tone": 1,
    "title": "단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204800693"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207800403"
   },
   {
-   "code": "000640",
-   "name": "동아제약",
-   "category": "공급계약",
-   "tone": 1,
-   "title": "단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204800397"
-  },
-  {
-   "code": "336260",
-   "name": "두산퓨얼셀",
+   "code": "003070",
+   "name": "코오롱글로벌",
    "category": "공급계약",
    "tone": 1,
    "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204800082"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207800379"
   },
   {
-   "code": "012170",
-   "name": "아센디오",
-   "category": "공급계약",
+   "code": "004960",
+   "name": "한신공영",
+   "category": "자사주매입",
    "tone": 1,
-   "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204800247"
+   "title": "주요사항보고서(자기주식취득신탁계약체결결정)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207000015"
   },
   {
-   "code": "271940",
-   "name": "일진하이솔루스",
-   "category": "공급계약",
-   "tone": 1,
-   "title": "단일판매ㆍ공급계약체결(자율공시)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204800112"
-  },
-  {
-   "code": "272210",
-   "name": "한화시스템",
-   "category": "공급계약",
-   "tone": 1,
-   "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204800096"
-  },
-  {
-   "code": "000720",
-   "name": "현대건설",
-   "category": "공급계약",
-   "tone": 1,
-   "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204800252"
-  },
-  {
-   "code": "004080",
-   "name": "신흥",
+   "code": "002630",
+   "name": "오리엔트바이오",
    "category": "자사주소각",
    "tone": 1,
    "title": "주식소각결정",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204800226"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207800359"
   },
   {
-   "code": "071950",
-   "name": "코아스",
+   "code": "010130",
+   "name": "고려아연",
    "category": "소송·위험",
    "tone": -1,
-   "title": "투자유의안내 (관리종목지정 우려 예고)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204800785"
-  },
-  {
-   "code": "308170",
-   "name": "씨티알모빌리티",
-   "category": "유상증자",
-   "tone": -1,
-   "title": "주요사항보고서(유상증자결정)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000185"
+   "title": "주요사항보고서(소송등의제기)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207000451"
   }
  ],
  "counts": {
-  "pos": 10,
-  "neg": 2,
+  "pos": 8,
+  "neg": 1,
   "earn": 0,
-  "all": 45
+  "all": 58
  }
 }
