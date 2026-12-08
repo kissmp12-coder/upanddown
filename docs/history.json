@@ -712,7 +712,65 @@
     "ev": -0.13
    }
   ],
-  "result": null,
+  "result": {
+   "next_date": "2026-12-07",
+   "exit_date": "2026-12-08",
+   "hit": 3,
+   "total": 10,
+   "avg_ret": -2.33,
+   "items": [
+    {
+     "code": "123690",
+     "hit": false,
+     "ret": -4.63
+    },
+    {
+     "code": "084670",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "278470",
+     "hit": false,
+     "ret": -4.44
+    },
+    {
+     "code": "009420",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "007810",
+     "hit": false,
+     "ret": -9.21
+    },
+    {
+     "code": "192820",
+     "hit": false,
+     "ret": -1.15
+    },
+    {
+     "code": "079550",
+     "hit": false,
+     "ret": -6.41
+    },
+    {
+     "code": "003780",
+     "hit": false,
+     "ret": -0.39
+    },
+    {
+     "code": "020150",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "352820",
+     "hit": false,
+     "ret": -2.34
+    }
+   ]
+  },
   "demo": false,
   "method": "plus2",
   "target": 2.0,
@@ -780,6 +838,76 @@
     "name": "신한지주",
     "prob": 35.8,
     "ev": 0.04
+   }
+  ],
+  "result": null,
+  "demo": false,
+  "method": "plus2",
+  "target": 2.0,
+  "cost": 0.25
+ },
+ {
+  "base_date": "2026-12-08",
+  "picks": [
+   {
+    "code": "294870",
+    "name": "IPARK현대산업개발",
+    "prob": 48.1,
+    "ev": 0.3
+   },
+   {
+    "code": "011200",
+    "name": "HMM",
+    "prob": 48.0,
+    "ev": 0.19
+   },
+   {
+    "code": "079160",
+    "name": "CJ CGV",
+    "prob": 35.7,
+    "ev": 0.17
+   },
+   {
+    "code": "280360",
+    "name": "롯데웰푸드",
+    "prob": 51.2,
+    "ev": 0.16
+   },
+   {
+    "code": "012750",
+    "name": "에스원",
+    "prob": 45.9,
+    "ev": 0.15
+   },
+   {
+    "code": "000120",
+    "name": "CJ대한통운",
+    "prob": 44.7,
+    "ev": 0.15
+   },
+   {
+    "code": "005880",
+    "name": "대한해운",
+    "prob": 44.1,
+    "ev": 0.14
+   },
+   {
+    "code": "000400",
+    "name": "롯데손해보험",
+    "prob": 40.6,
+    "ev": 0.12
+   },
+   {
+    "code": "285130",
+    "name": "SK케미칼",
+    "prob": 39.1,
+    "ev": 0.11
+   },
+   {
+    "code": "002900",
+    "name": "TYM",
+    "prob": 47.1,
+    "ev": 0.11
    }
   ],
   "result": null,

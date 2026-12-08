@@ -1,87 +1,55 @@
 {
  "enabled": true,
  "demo": false,
- "updated_at": "2026-12-07T22:53+09:00",
+ "updated_at": "2026-12-08T19:30+09:00",
  "coverage_start": "2024-06-14",
- "date": "2026-12-07",
+ "date": "2026-12-08",
  "items": [
   {
-   "code": "064400",
-   "name": "LG씨엔에스",
+   "code": "079550",
+   "name": "LIG디펜스앤에어로스페이스",
    "category": "공급계약",
    "tone": 1,
-   "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207800394"
+   "title": "단일판매ㆍ공급계약체결(자율공시)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208800001"
   },
   {
-   "code": "100840",
-   "name": "SNT에너지",
-   "category": "공급계약",
-   "tone": 1,
-   "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207800217"
-  },
-  {
-   "code": "036530",
-   "name": "SNT홀딩스",
-   "category": "공급계약",
-   "tone": 1,
-   "title": "단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207800227"
-  },
-  {
-   "code": "004440",
-   "name": "삼일씨엔에스",
-   "category": "공급계약",
-   "tone": 1,
-   "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207800773"
-  },
-  {
-   "code": "002020",
-   "name": "코오롱",
-   "category": "공급계약",
-   "tone": 1,
-   "title": "단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207800403"
-  },
-  {
-   "code": "003070",
-   "name": "코오롱글로벌",
-   "category": "공급계약",
-   "tone": 1,
-   "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207800379"
-  },
-  {
-   "code": "004960",
-   "name": "한신공영",
+   "code": "006880",
+   "name": "신송홀딩스",
    "category": "자사주매입",
    "tone": 1,
-   "title": "주요사항보고서(자기주식취득신탁계약체결결정)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207000015"
+   "title": "주요사항보고서(자기주식취득결정)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208000228"
   },
   {
-   "code": "002630",
-   "name": "오리엔트바이오",
+   "code": "003580",
+   "name": "HLB글로벌",
    "category": "자사주소각",
    "tone": 1,
    "title": "주식소각결정",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207800359"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208800493"
   },
   {
-   "code": "010130",
-   "name": "고려아연",
-   "category": "소송·위험",
+   "code": "024070",
+   "name": "WISCOM",
+   "category": "계약해지",
    "tone": -1,
-   "title": "주요사항보고서(소송등의제기)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207000451"
+   "title": "주요사항보고서(자기주식취득신탁계약해지결정)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208000081"
+  },
+  {
+   "code": "005950",
+   "name": "이수화학",
+   "category": "유상증자",
+   "tone": -1,
+   "title": "유상증자결정(종속회사의주요경영사항)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208800328"
   }
  ],
  "counts": {
-  "pos": 8,
-  "neg": 1,
+  "pos": 3,
+  "neg": 2,
   "earn": 0,
-  "all": 58
+  "all": 45
  }
 }
