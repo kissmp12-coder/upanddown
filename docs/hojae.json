@@ -1,55 +1,199 @@
 {
  "enabled": true,
  "demo": false,
- "updated_at": "2026-12-08T22:49+09:00",
+ "updated_at": "2026-12-09T20:13+09:00",
  "coverage_start": "2024-06-14",
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "items": [
   {
-   "code": "079550",
-   "name": "LIG디펜스앤에어로스페이스",
+   "code": "013700",
+   "name": "까뮤이앤씨",
    "category": "공급계약",
    "tone": 1,
-   "title": "단일판매ㆍ공급계약체결(자율공시)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208800001"
+   "title": "단일판매ㆍ공급계약체결",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800144"
   },
   {
-   "code": "006880",
-   "name": "신송홀딩스",
+   "code": "058730",
+   "name": "다스코",
+   "category": "공급계약",
+   "tone": 1,
+   "title": "단일판매ㆍ공급계약체결",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800125"
+  },
+  {
+   "code": "025560",
+   "name": "미래산업",
+   "category": "공급계약",
+   "tone": 1,
+   "title": "단일판매ㆍ공급계약체결",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800184"
+  },
+  {
+   "code": "950210",
+   "name": "프레스티지바이오파마",
+   "category": "공급계약",
+   "tone": 1,
+   "title": "단일판매ㆍ공급계약체결",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800203"
+  },
+  {
+   "code": "003480",
+   "name": "한진중공업홀딩스",
+   "category": "공급계약",
+   "tone": 1,
+   "title": "단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800298"
+  },
+  {
+   "code": "042660",
+   "name": "한화오션",
+   "category": "공급계약",
+   "tone": 1,
+   "title": "단일판매ㆍ공급계약체결",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800092"
+  },
+  {
+   "code": "006120",
+   "name": "SK디스커버리",
+   "category": "자사주매입",
+   "tone": 1,
+   "title": "주요사항보고서(자기주식취득신탁계약체결결정)(자회사의 주요경영사항)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800470"
+  },
+  {
+   "code": "285130",
+   "name": "SK케미칼",
+   "category": "자사주매입",
+   "tone": 1,
+   "title": "주요사항보고서(자기주식취득신탁계약체결결정)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209000325"
+  },
+  {
+   "code": "023450",
+   "name": "동남합성",
    "category": "자사주매입",
    "tone": 1,
    "title": "주요사항보고서(자기주식취득결정)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208000228"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209000147"
   },
   {
-   "code": "003580",
-   "name": "HLB글로벌",
+   "code": "107590",
+   "name": "미원홀딩스",
+   "category": "자사주매입",
+   "tone": 1,
+   "title": "주요사항보고서(자기주식취득결정)(자회사의 주요경영사항)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800262"
+  },
+  {
+   "code": "456040",
+   "name": "OCI",
    "category": "자사주소각",
    "tone": 1,
    "title": "주식소각결정",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208800493"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800725"
   },
   {
-   "code": "024070",
-   "name": "WISCOM",
+   "code": "010060",
+   "name": "OCI홀딩스",
+   "category": "자사주소각",
+   "tone": 1,
+   "title": "주식소각결정(자회사의 주요경영사항)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800748"
+  },
+  {
+   "code": "001560",
+   "name": "제일연마",
+   "category": "자사주소각",
+   "tone": 1,
+   "title": "주식소각결정",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800120"
+  },
+  {
+   "code": "002030",
+   "name": "아세아",
    "category": "계약해지",
    "tone": -1,
    "title": "주요사항보고서(자기주식취득신탁계약해지결정)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208000081"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209000184"
   },
   {
-   "code": "005950",
-   "name": "이수화학",
+   "code": "009240",
+   "name": "한샘",
+   "category": "계약해지",
+   "tone": -1,
+   "title": "주요사항보고서(자기주식취득신탁계약해지결정)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209000529"
+  },
+  {
+   "code": "002020",
+   "name": "코오롱",
+   "category": "사채발행",
+   "tone": -1,
+   "title": "주요사항보고서(교환사채권발행결정)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209000069"
+  },
+  {
+   "code": "308170",
+   "name": "씨티알모빌리티",
+   "category": "소송·위험",
+   "tone": -1,
+   "title": "투자유의안내 (관리종목지정 우려 예고)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800679"
+  },
+  {
+   "code": "020760",
+   "name": "일진디스플",
+   "category": "소송·위험",
+   "tone": -1,
+   "title": "기타시장안내 (상장적격성 실질심사 결과 안내 )",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800727"
+  },
+  {
+   "code": "139130",
+   "name": "iM금융지주",
+   "category": "유상증자",
+   "tone": -1,
+   "title": "유상증자결정(자회사의 주요경영사항)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800384"
+  },
+  {
+   "code": "005930",
+   "name": "삼성전자",
    "category": "유상증자",
    "tone": -1,
    "title": "유상증자결정(종속회사의주요경영사항)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208800328"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800011"
+  },
+  {
+   "code": "002020",
+   "name": "코오롱",
+   "category": "유상증자",
+   "tone": -1,
+   "title": "유상증자결정(종속회사의주요경영사항)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800153"
+  },
+  {
+   "code": "037710",
+   "name": "광주신세계",
+   "category": "실적",
+   "tone": 0,
+   "title": "영업(잠정)실적(공정공시)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800624"
+  },
+  {
+   "code": "004170",
+   "name": "신세계",
+   "category": "실적",
+   "tone": 0,
+   "title": "영업(잠정)실적(공정공시)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800511"
   }
  ],
  "counts": {
-  "pos": 3,
-  "neg": 2,
-  "earn": 0,
-  "all": 45
+  "pos": 13,
+  "neg": 8,
+  "earn": 2,
+  "all": 78
  }
 }

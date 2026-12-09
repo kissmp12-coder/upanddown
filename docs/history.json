@@ -840,7 +840,65 @@
     "ev": 0.04
    }
   ],
-  "result": null,
+  "result": {
+   "next_date": "2026-12-08",
+   "exit_date": "2026-12-09",
+   "hit": 5,
+   "total": 10,
+   "avg_ret": -0.08,
+   "items": [
+    {
+     "code": "004100",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "035720",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "000400",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "068270",
+     "hit": false,
+     "ret": -0.48
+    },
+    {
+     "code": "323410",
+     "hit": false,
+     "ret": -3.08
+    },
+    {
+     "code": "090430",
+     "hit": false,
+     "ret": -1.51
+    },
+    {
+     "code": "033780",
+     "hit": false,
+     "ret": -2.01
+    },
+    {
+     "code": "003230",
+     "hit": false,
+     "ret": -2.49
+    },
+    {
+     "code": "008700",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "055550",
+     "hit": true,
+     "ret": 1.75
+    }
+   ]
+  },
   "demo": false,
   "method": "plus2",
   "target": 2.0,
@@ -908,6 +966,76 @@
     "name": "TYM",
     "prob": 47.1,
     "ev": 0.11
+   }
+  ],
+  "result": null,
+  "demo": false,
+  "method": "plus2",
+  "target": 2.0,
+  "cost": 0.25
+ },
+ {
+  "base_date": "2026-12-09",
+  "picks": [
+   {
+    "code": "000660",
+    "name": "SK하이닉스",
+    "prob": 48.5,
+    "ev": 0.34
+   },
+   {
+    "code": "402340",
+    "name": "SK스퀘어",
+    "prob": 52.6,
+    "ev": 0.3
+   },
+   {
+    "code": "000500",
+    "name": "가온전선",
+    "prob": 59.5,
+    "ev": 0.29
+   },
+   {
+    "code": "007610",
+    "name": "선도전기",
+    "prob": 60.7,
+    "ev": 0.26
+   },
+   {
+    "code": "100840",
+    "name": "SNT에너지",
+    "prob": 54.4,
+    "ev": 0.2
+   },
+   {
+    "code": "123690",
+    "name": "한국화장품",
+    "prob": 60.4,
+    "ev": 0.18
+   },
+   {
+    "code": "272450",
+    "name": "진에어",
+    "prob": 54.9,
+    "ev": 0.17
+   },
+   {
+    "code": "064350",
+    "name": "현대로템",
+    "prob": 54.6,
+    "ev": 0.16
+   },
+   {
+    "code": "267270",
+    "name": "HD건설기계",
+    "prob": 44.8,
+    "ev": 0.13
+   },
+   {
+    "code": "010060",
+    "name": "OCI홀딩스",
+    "prob": 49.0,
+    "ev": 0.13
    }
   ],
   "result": null,
