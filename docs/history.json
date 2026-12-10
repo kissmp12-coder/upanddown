@@ -968,7 +968,65 @@
     "ev": 0.11
    }
   ],
-  "result": null,
+  "result": {
+   "next_date": "2026-12-09",
+   "exit_date": "2026-12-10",
+   "hit": 4,
+   "total": 10,
+   "avg_ret": 0.26,
+   "items": [
+    {
+     "code": "294870",
+     "hit": false,
+     "ret": -0.44
+    },
+    {
+     "code": "011200",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "079160",
+     "hit": false,
+     "ret": -1.33
+    },
+    {
+     "code": "280360",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "012750",
+     "hit": false,
+     "ret": -1.08
+    },
+    {
+     "code": "000120",
+     "hit": false,
+     "ret": 0.42
+    },
+    {
+     "code": "005880",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "000400",
+     "hit": false,
+     "ret": -0.25
+    },
+    {
+     "code": "285130",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "002900",
+     "hit": false,
+     "ret": -1.67
+    }
+   ]
+  },
   "demo": false,
   "method": "plus2",
   "target": 2.0,
@@ -1036,6 +1094,76 @@
     "name": "OCI홀딩스",
     "prob": 49.0,
     "ev": 0.13
+   }
+  ],
+  "result": null,
+  "demo": false,
+  "method": "plus2",
+  "target": 2.0,
+  "cost": 0.25
+ },
+ {
+  "base_date": "2026-12-10",
+  "picks": [
+   {
+    "code": "009420",
+    "name": "한올바이오파마",
+    "prob": 59.9,
+    "ev": 0.24
+   },
+   {
+    "code": "051900",
+    "name": "LG생활건강",
+    "prob": 40.3,
+    "ev": 0.19
+   },
+   {
+    "code": "001210",
+    "name": "금호전기",
+    "prob": 57.4,
+    "ev": 0.19
+   },
+   {
+    "code": "323410",
+    "name": "카카오뱅크",
+    "prob": 31.8,
+    "ev": 0.15
+   },
+   {
+    "code": "105560",
+    "name": "KB금융",
+    "prob": 32.6,
+    "ev": 0.13
+   },
+   {
+    "code": "123690",
+    "name": "한국화장품",
+    "prob": 62.2,
+    "ev": 0.12
+   },
+   {
+    "code": "006340",
+    "name": "대원전선",
+    "prob": 67.7,
+    "ev": 0.09
+   },
+   {
+    "code": "021240",
+    "name": "코웨이",
+    "prob": 53.2,
+    "ev": 0.08
+   },
+   {
+    "code": "326030",
+    "name": "SK바이오팜",
+    "prob": 41.9,
+    "ev": 0.08
+   },
+   {
+    "code": "111770",
+    "name": "영원무역",
+    "prob": 37.4,
+    "ev": 0.08
    }
   ],
   "result": null,
