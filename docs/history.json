@@ -1096,7 +1096,65 @@
     "ev": 0.13
    }
   ],
-  "result": null,
+  "result": {
+   "next_date": "2026-12-10",
+   "exit_date": "2026-12-11",
+   "hit": 2,
+   "total": 10,
+   "avg_ret": -5.61,
+   "items": [
+    {
+     "code": "000660",
+     "hit": false,
+     "ret": -8.65
+    },
+    {
+     "code": "402340",
+     "hit": false,
+     "ret": -8.31
+    },
+    {
+     "code": "000500",
+     "hit": false,
+     "ret": -9.89
+    },
+    {
+     "code": "007610",
+     "hit": false,
+     "ret": -5.56
+    },
+    {
+     "code": "100840",
+     "hit": false,
+     "ret": -7.15
+    },
+    {
+     "code": "123690",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "272450",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "064350",
+     "hit": false,
+     "ret": -5.97
+    },
+    {
+     "code": "267270",
+     "hit": false,
+     "ret": -5.03
+    },
+    {
+     "code": "010060",
+     "hit": false,
+     "ret": -9.08
+    }
+   ]
+  },
   "demo": false,
   "method": "plus2",
   "target": 2.0,
@@ -1164,6 +1222,76 @@
     "name": "영원무역",
     "prob": 37.4,
     "ev": 0.08
+   }
+  ],
+  "result": null,
+  "demo": false,
+  "method": "plus2",
+  "target": 2.0,
+  "cost": 0.25
+ },
+ {
+  "base_date": "2026-12-11",
+  "picks": [
+   {
+    "code": "084670",
+    "name": "동양고속",
+    "prob": 73.2,
+    "ev": 0.05
+   },
+   {
+    "code": "000210",
+    "name": "DL",
+    "prob": 67.3,
+    "ev": 0.04
+   },
+   {
+    "code": "007610",
+    "name": "선도전기",
+    "prob": 60.2,
+    "ev": -0.03
+   },
+   {
+    "code": "001040",
+    "name": "CJ",
+    "prob": 54.3,
+    "ev": -0.04
+   },
+   {
+    "code": "028050",
+    "name": "삼성E&A",
+    "prob": 53.9,
+    "ev": -0.07
+   },
+   {
+    "code": "009420",
+    "name": "한올바이오파마",
+    "prob": 59.2,
+    "ev": -0.08
+   },
+   {
+    "code": "002240",
+    "name": "고려제강",
+    "prob": 53.5,
+    "ev": -0.11
+   },
+   {
+    "code": "011200",
+    "name": "HMM",
+    "prob": 50.1,
+    "ev": -0.11
+   },
+   {
+    "code": "003550",
+    "name": "LG",
+    "prob": 51.7,
+    "ev": -0.14
+   },
+   {
+    "code": "001800",
+    "name": "오리온홀딩스",
+    "prob": 51.2,
+    "ev": -0.16
    }
   ],
   "result": null,

@@ -1,167 +1,111 @@
 {
  "enabled": true,
  "demo": false,
- "updated_at": "2026-12-10T23:26+09:00",
+ "updated_at": "2026-12-11T20:07+09:00",
  "coverage_start": "2024-06-14",
- "date": "2026-12-10",
+ "date": "2026-12-11",
  "items": [
   {
-   "code": "077970",
-   "name": "STX엔진",
+   "code": "010950",
+   "name": "S-Oil",
    "category": "공급계약",
    "tone": 1,
    "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800360"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800354"
   },
   {
-   "code": "005690",
-   "name": "파미셀",
+   "code": "013580",
+   "name": "계룡건설산업",
    "category": "공급계약",
    "tone": 1,
    "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800069"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800557"
   },
   {
-   "code": "051600",
-   "name": "한전KPS",
+   "code": "047040",
+   "name": "대우건설",
    "category": "공급계약",
    "tone": 1,
    "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800462"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211801339"
   },
   {
-   "code": "042660",
-   "name": "한화오션",
-   "category": "공급계약",
-   "tone": 1,
-   "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800145"
-  },
-  {
-   "code": "004080",
-   "name": "신흥",
+   "code": "042700",
+   "name": "한미반도체",
    "category": "자사주매입",
    "tone": 1,
-   "title": "주요사항보고서(자기주식취득결정)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000109"
+   "title": "주요사항보고서(자기주식취득신탁계약체결결정)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000130"
   },
   {
-   "code": "336260",
-   "name": "두산퓨얼셀",
+   "code": "009160",
+   "name": "SIMPAC",
    "category": "자사주소각",
    "tone": 1,
    "title": "주식소각결정",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800504"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800659"
   },
   {
-   "code": "003570",
-   "name": "SNT다이내믹스",
-   "category": "계약해지",
-   "tone": -1,
-   "title": "주요사항보고서(자기주식취득신탁계약해지결정)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000557"
-  },
-  {
-   "code": "064960",
-   "name": "SNT모티브",
-   "category": "계약해지",
-   "tone": -1,
-   "title": "주요사항보고서(자기주식취득신탁계약해지결정)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000529"
-  },
-  {
-   "code": "036530",
-   "name": "SNT홀딩스",
-   "category": "계약해지",
-   "tone": -1,
-   "title": "주요사항보고서(자기주식취득신탁계약해지결정)(자회사의 주요경영사항)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800732"
-  },
-  {
-   "code": "036530",
-   "name": "SNT홀딩스",
-   "category": "계약해지",
-   "tone": -1,
-   "title": "주요사항보고서(자기주식취득신탁계약해지결정)(자회사의 주요경영사항)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800737"
-  },
-  {
-   "code": "001040",
-   "name": "CJ",
-   "category": "사채발행",
-   "tone": -1,
-   "title": "주요사항보고서(전환사채권발행결정)(자회사의 주요경영사항)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800977"
-  },
-  {
-   "code": "079160",
-   "name": "CJ CGV",
-   "category": "사채발행",
-   "tone": -1,
-   "title": "주요사항보고서(전환사채권발행결정)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000721"
-  },
-  {
-   "code": "001520",
-   "name": "동양",
+   "code": "097230",
+   "name": "HJ중공업",
    "category": "소송·위험",
    "tone": -1,
-   "title": "투자유의안내 (동양1우선주 관리종목지정 우려 예고)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800939"
+   "title": "소송등의제기ㆍ신청(일정금액이상의청구)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800959"
   },
   {
-   "code": "001040",
-   "name": "CJ",
-   "category": "자사주처분",
+   "code": "012750",
+   "name": "에스원",
+   "category": "소송·위험",
    "tone": -1,
-   "title": "주요사항보고서(자기주식처분결정)(자회사의 주요경영사항)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800724"
+   "title": "소송등의제기ㆍ신청(경영권분쟁소송)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211801349"
   },
   {
-   "code": "402340",
-   "name": "SK스퀘어",
-   "category": "자사주처분",
+   "code": "034310",
+   "name": "NICE",
+   "category": "유상증자",
    "tone": -1,
-   "title": "주요사항보고서(자기주식처분결정)(자회사의 주요경영사항)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210801005"
+   "title": "유상증자결정(종속회사의주요경영사항)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211801203"
   },
   {
-   "code": "000660",
-   "name": "SK하이닉스",
+   "code": "192820",
+   "name": "코스맥스",
+   "category": "유상증자",
+   "tone": -1,
+   "title": "유상증자결정(종속회사의주요경영사항)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211801366"
+  },
+  {
+   "code": "0220W0",
+   "name": "한화머시너리앤서비스홀딩스",
+   "category": "유상증자",
+   "tone": -1,
+   "title": "유상증자결정(자회사의 주요경영사항)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800380"
+  },
+  {
+   "code": "034730",
+   "name": "SK",
    "category": "자사주처분",
    "tone": -1,
    "title": "주요사항보고서(자기주식처분결정)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000762"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000200"
   },
   {
-   "code": "336260",
-   "name": "두산퓨얼셀",
+   "code": "001500",
+   "name": "현대차증권",
    "category": "자사주처분",
    "tone": -1,
    "title": "주요사항보고서(자기주식처분결정)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000443"
-  },
-  {
-   "code": "271560",
-   "name": "오리온",
-   "category": "실적",
-   "tone": 0,
-   "title": "연결재무제표기준영업(잠정)실적(공정공시)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800165"
-  },
-  {
-   "code": "036460",
-   "name": "한국가스공사",
-   "category": "실적",
-   "tone": 0,
-   "title": "영업(잠정)실적(공정공시)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800127"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000550"
   }
  ],
  "counts": {
-  "pos": 6,
-  "neg": 11,
-  "earn": 2,
-  "all": 91
+  "pos": 5,
+  "neg": 7,
+  "earn": 0,
+  "all": 146
  }
 }
