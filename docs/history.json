@@ -1224,7 +1224,65 @@
     "ev": 0.08
    }
   ],
-  "result": null,
+  "result": {
+   "next_date": "2026-12-11",
+   "exit_date": "2026-12-14",
+   "hit": 6,
+   "total": 10,
+   "avg_ret": 0.19,
+   "items": [
+    {
+     "code": "009420",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "051900",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "001210",
+     "hit": false,
+     "ret": -0.7
+    },
+    {
+     "code": "323410",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "105560",
+     "hit": false,
+     "ret": -3.98
+    },
+    {
+     "code": "123690",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "006340",
+     "hit": false,
+     "ret": -0.99
+    },
+    {
+     "code": "021240",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "326030",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "111770",
+     "hit": false,
+     "ret": -2.97
+    }
+   ]
+  },
   "demo": false,
   "method": "plus2",
   "target": 2.0,
@@ -1292,6 +1350,76 @@
     "name": "오리온홀딩스",
     "prob": 51.2,
     "ev": -0.16
+   }
+  ],
+  "result": null,
+  "demo": false,
+  "method": "plus2",
+  "target": 2.0,
+  "cost": 0.25
+ },
+ {
+  "base_date": "2026-12-14",
+  "picks": [
+   {
+    "code": "180640",
+    "name": "한진칼",
+    "prob": 67.8,
+    "ev": 0.7
+   },
+   {
+    "code": "088350",
+    "name": "한화생명",
+    "prob": 60.9,
+    "ev": 0.6
+   },
+   {
+    "code": "006360",
+    "name": "GS건설",
+    "prob": 63.8,
+    "ev": 0.59
+   },
+   {
+    "code": "005380",
+    "name": "현대차",
+    "prob": 58.1,
+    "ev": 0.55
+   },
+   {
+    "code": "001210",
+    "name": "금호전기",
+    "prob": 63.0,
+    "ev": 0.55
+   },
+   {
+    "code": "086280",
+    "name": "현대글로비스",
+    "prob": 59.4,
+    "ev": 0.53
+   },
+   {
+    "code": "000240",
+    "name": "한국앤컴퍼니",
+    "prob": 64.3,
+    "ev": 0.53
+   },
+   {
+    "code": "028670",
+    "name": "팬오션",
+    "prob": 58.1,
+    "ev": 0.52
+   },
+   {
+    "code": "402340",
+    "name": "SK스퀘어",
+    "prob": 63.6,
+    "ev": 0.52
+   },
+   {
+    "code": "003240",
+    "name": "태광산업",
+    "prob": 61.3,
+    "ev": 0.5
    }
   ],
   "result": null,
