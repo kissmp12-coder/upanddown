@@ -1,49 +1,49 @@
 {
  "enabled": true,
  "demo": false,
- "updated_at": "2026-12-15T23:19+09:00",
+ "updated_at": "2026-12-16T19:20+09:00",
  "coverage_start": "2024-06-14",
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "items": [
   {
-   "code": "001260",
-   "name": "남광토건",
+   "code": "267270",
+   "name": "HD건설기계",
    "category": "공급계약",
    "tone": 1,
    "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215801306"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216800144"
   },
   {
-   "code": "028050",
-   "name": "삼성E&A",
+   "code": "079550",
+   "name": "LIG디펜스앤에어로스페이스",
    "category": "공급계약",
    "tone": 1,
    "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215800049"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216800071"
   },
   {
-   "code": "010140",
-   "name": "삼성중공업",
+   "code": "013580",
+   "name": "계룡건설산업",
    "category": "공급계약",
    "tone": 1,
    "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215800135"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216800915"
   },
   {
-   "code": "009410",
-   "name": "태영건설",
+   "code": "317400",
+   "name": "자이에스앤디",
    "category": "공급계약",
    "tone": 1,
    "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215801480"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216800193"
   },
   {
-   "code": "363280",
-   "name": "티와이홀딩스",
+   "code": "025890",
+   "name": "한국주강",
    "category": "공급계약",
    "tone": 1,
-   "title": "단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215801559"
+   "title": "단일판매ㆍ공급계약체결",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216800871"
   },
   {
    "code": "004960",
@@ -51,77 +51,85 @@
    "category": "공급계약",
    "tone": 1,
    "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215800050"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801344"
   },
   {
-   "code": "004960",
-   "name": "한신공영",
-   "category": "공급계약",
-   "tone": 1,
-   "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215800958"
-  },
-  {
-   "code": "272210",
-   "name": "한화시스템",
-   "category": "공급계약",
-   "tone": 1,
-   "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215800298"
-  },
-  {
-   "code": "005870",
-   "name": "휴니드테크놀러지스",
-   "category": "공급계약",
-   "tone": 1,
-   "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215800718"
-  },
-  {
-   "code": "950210",
-   "name": "프레스티지바이오파마",
-   "category": "기술·특허",
-   "tone": 1,
-   "title": "투자판단관련주요경영사항 (특허권 취득)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215800519"
-  },
-  {
-   "code": "001390",
-   "name": "KG케미칼",
-   "category": "자사주매입",
-   "tone": 1,
-   "title": "주요사항보고서(자기주식취득결정)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000456"
-  },
-  {
-   "code": "030200",
-   "name": "케이티",
-   "category": "자사주매입",
-   "tone": 1,
-   "title": "주요사항보고서(자기주식취득결정)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000497"
-  },
-  {
-   "code": "004150",
-   "name": "한솔홀딩스",
-   "category": "자사주소각",
-   "tone": 1,
-   "title": "주식소각결정",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215801050"
-  },
-  {
-   "code": "034730",
-   "name": "SK",
-   "category": "자사주처분",
+   "code": "105560",
+   "name": "KB금융",
+   "category": "계약해지",
    "tone": -1,
-   "title": "주요사항보고서(자기주식처분결정)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000432"
+   "title": "주요사항보고서(자기주식취득신탁계약해지결정)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000274"
+  },
+  {
+   "code": "011810",
+   "name": "STX",
+   "category": "소송·위험",
+   "tone": -1,
+   "title": "회생절차종결신청",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801325"
+  },
+  {
+   "code": "079160",
+   "name": "CJ CGV",
+   "category": "유상증자",
+   "tone": -1,
+   "title": "유상증자결정(종속회사의주요경영사항)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801858"
+  },
+  {
+   "code": "443060",
+   "name": "HD현대마린솔루션",
+   "category": "유상증자",
+   "tone": -1,
+   "title": "유상증자결정(종속회사의주요경영사항)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801891"
+  },
+  {
+   "code": "013580",
+   "name": "계룡건설산업",
+   "category": "유상증자",
+   "tone": -1,
+   "title": "유상증자결정(종속회사의주요경영사항)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801712"
+  },
+  {
+   "code": "009540",
+   "name": "HD한국조선해양",
+   "category": "실적",
+   "tone": 0,
+   "title": "영업(잠정)실적(공정공시)(자회사의 주요경영사항)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801231"
+  },
+  {
+   "code": "009540",
+   "name": "HD한국조선해양",
+   "category": "실적",
+   "tone": 0,
+   "title": "영업(잠정)실적(공정공시)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801247"
+  },
+  {
+   "code": "329180",
+   "name": "HD현대중공업",
+   "category": "실적",
+   "tone": 0,
+   "title": "영업(잠정)실적(공정공시)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801175"
+  },
+  {
+   "code": "139480",
+   "name": "이마트",
+   "category": "실적",
+   "tone": 0,
+   "title": "영업(잠정)실적(공정공시)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216800597"
   }
  ],
  "counts": {
-  "pos": 13,
-  "neg": 1,
-  "earn": 0,
-  "all": 282
+  "pos": 6,
+  "neg": 5,
+  "earn": 4,
+  "all": 397
  }
 }

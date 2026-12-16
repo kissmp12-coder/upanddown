@@ -1480,7 +1480,65 @@
     "ev": 0.5
    }
   ],
-  "result": null,
+  "result": {
+   "next_date": "2026-12-15",
+   "exit_date": "2026-12-16",
+   "hit": 2,
+   "total": 10,
+   "avg_ret": -2.75,
+   "items": [
+    {
+     "code": "180640",
+     "hit": false,
+     "ret": -4.0
+    },
+    {
+     "code": "088350",
+     "hit": false,
+     "ret": -5.99
+    },
+    {
+     "code": "006360",
+     "hit": false,
+     "ret": -5.5
+    },
+    {
+     "code": "005380",
+     "hit": false,
+     "ret": -3.02
+    },
+    {
+     "code": "001210",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "086280",
+     "hit": false,
+     "ret": -1.18
+    },
+    {
+     "code": "000240",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "028670",
+     "hit": false,
+     "ret": -4.74
+    },
+    {
+     "code": "402340",
+     "hit": false,
+     "ret": -5.03
+    },
+    {
+     "code": "003240",
+     "hit": false,
+     "ret": -1.53
+    }
+   ]
+  },
   "demo": false,
   "method": "plus2",
   "target": 2.0,
@@ -1548,6 +1606,76 @@
     "name": "대덕전자",
     "prob": 66.3,
     "ev": -0.12
+   }
+  ],
+  "result": null,
+  "demo": false,
+  "method": "plus2",
+  "target": 2.0,
+  "cost": 0.25
+ },
+ {
+  "base_date": "2026-12-16",
+  "picks": [
+   {
+    "code": "008970",
+    "name": "KBI동양철관",
+    "prob": 79.3,
+    "ev": 0.24
+   },
+   {
+    "code": "003280",
+    "name": "흥아해운",
+    "prob": 45.5,
+    "ev": 0.08
+   },
+   {
+    "code": "081660",
+    "name": "미스토홀딩스",
+    "prob": 55.1,
+    "ev": 0.06
+   },
+   {
+    "code": "086790",
+    "name": "하나금융지주",
+    "prob": 51.4,
+    "ev": 0.01
+   },
+   {
+    "code": "007660",
+    "name": "이수페타시스",
+    "prob": 60.8,
+    "ev": -0.01
+   },
+   {
+    "code": "007610",
+    "name": "선도전기",
+    "prob": 54.7,
+    "ev": -0.01
+   },
+   {
+    "code": "111770",
+    "name": "영원무역",
+    "prob": 47.4,
+    "ev": -0.04
+   },
+   {
+    "code": "018670",
+    "name": "SK가스",
+    "prob": 45.0,
+    "ev": -0.04
+   },
+   {
+    "code": "000270",
+    "name": "기아",
+    "prob": 42.5,
+    "ev": -0.04
+   },
+   {
+    "code": "071320",
+    "name": "지역난방공사",
+    "prob": 34.7,
+    "ev": -0.04
    }
   ],
   "result": null,
