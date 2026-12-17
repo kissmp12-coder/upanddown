@@ -1608,7 +1608,65 @@
     "ev": -0.12
    }
   ],
-  "result": null,
+  "result": {
+   "next_date": "2026-12-16",
+   "exit_date": "2026-12-17",
+   "hit": 6,
+   "total": 10,
+   "avg_ret": 1.05,
+   "items": [
+    {
+     "code": "020120",
+     "hit": false,
+     "ret": -2.91
+    },
+    {
+     "code": "003010",
+     "hit": false,
+     "ret": 1.25
+    },
+    {
+     "code": "084670",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "079550",
+     "hit": false,
+     "ret": -0.37
+    },
+    {
+     "code": "092790",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "047040",
+     "hit": false,
+     "ret": 2.01
+    },
+    {
+     "code": "000990",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "042700",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "069260",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "353200",
+     "hit": true,
+     "ret": 1.75
+    }
+   ]
+  },
   "demo": false,
   "method": "plus2",
   "target": 2.0,
@@ -1676,6 +1734,76 @@
     "name": "지역난방공사",
     "prob": 34.7,
     "ev": -0.04
+   }
+  ],
+  "result": null,
+  "demo": false,
+  "method": "plus2",
+  "target": 2.0,
+  "cost": 0.25
+ },
+ {
+  "base_date": "2026-12-17",
+  "picks": [
+   {
+    "code": "006400",
+    "name": "삼성SDI",
+    "prob": 46.7,
+    "ev": -0.05
+   },
+   {
+    "code": "008970",
+    "name": "KBI동양철관",
+    "prob": 74.5,
+    "ev": -0.11
+   },
+   {
+    "code": "014990",
+    "name": "인디에프",
+    "prob": 71.9,
+    "ev": -0.14
+   },
+   {
+    "code": "000650",
+    "name": "천일고속",
+    "prob": 69.6,
+    "ev": -0.24
+   },
+   {
+    "code": "271560",
+    "name": "오리온",
+    "prob": 24.8,
+    "ev": -0.26
+   },
+   {
+    "code": "004370",
+    "name": "농심",
+    "prob": 24.0,
+    "ev": -0.26
+   },
+   {
+    "code": "051900",
+    "name": "LG생활건강",
+    "prob": 26.7,
+    "ev": -0.27
+   },
+   {
+    "code": "066970",
+    "name": "엘앤에프",
+    "prob": 51.5,
+    "ev": -0.28
+   },
+   {
+    "code": "000080",
+    "name": "하이트진로",
+    "prob": 19.8,
+    "ev": -0.29
+   },
+   {
+    "code": "090430",
+    "name": "아모레퍼시픽",
+    "prob": 31.0,
+    "ev": -0.29
    }
   ],
   "result": null,
