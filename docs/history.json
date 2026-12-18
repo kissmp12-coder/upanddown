@@ -1736,7 +1736,65 @@
     "ev": -0.04
    }
   ],
-  "result": null,
+  "result": {
+   "next_date": "2026-12-17",
+   "exit_date": "2026-12-18",
+   "hit": 1,
+   "total": 10,
+   "avg_ret": -0.31,
+   "items": [
+    {
+     "code": "008970",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "003280",
+     "hit": false,
+     "ret": -0.66
+    },
+    {
+     "code": "081660",
+     "hit": false,
+     "ret": -3.21
+    },
+    {
+     "code": "086790",
+     "hit": false,
+     "ret": 1.33
+    },
+    {
+     "code": "007660",
+     "hit": false,
+     "ret": -1.13
+    },
+    {
+     "code": "007610",
+     "hit": false,
+     "ret": -0.39
+    },
+    {
+     "code": "111770",
+     "hit": false,
+     "ret": -2.09
+    },
+    {
+     "code": "018670",
+     "hit": false,
+     "ret": 1.05
+    },
+    {
+     "code": "000270",
+     "hit": false,
+     "ret": -0.56
+    },
+    {
+     "code": "071320",
+     "hit": false,
+     "ret": 0.83
+    }
+   ]
+  },
   "demo": false,
   "method": "plus2",
   "target": 2.0,
@@ -1804,6 +1862,76 @@
     "name": "아모레퍼시픽",
     "prob": 31.0,
     "ev": -0.29
+   }
+  ],
+  "result": null,
+  "demo": false,
+  "method": "plus2",
+  "target": 2.0,
+  "cost": 0.25
+ },
+ {
+  "base_date": "2026-12-18",
+  "picks": [
+   {
+    "code": "259960",
+    "name": "크래프톤",
+    "prob": 44.0,
+    "ev": 0.3
+   },
+   {
+    "code": "282330",
+    "name": "BGF리테일",
+    "prob": 49.4,
+    "ev": 0.28
+   },
+   {
+    "code": "006660",
+    "name": "삼성공조",
+    "prob": 48.9,
+    "ev": 0.27
+   },
+   {
+    "code": "462870",
+    "name": "시프트업",
+    "prob": 42.5,
+    "ev": 0.23
+   },
+   {
+    "code": "267270",
+    "name": "HD건설기계",
+    "prob": 61.8,
+    "ev": 0.23
+   },
+   {
+    "code": "029460",
+    "name": "케이씨",
+    "prob": 68.7,
+    "ev": 0.23
+   },
+   {
+    "code": "005830",
+    "name": "DB손해보험",
+    "prob": 47.8,
+    "ev": 0.21
+   },
+   {
+    "code": "004170",
+    "name": "신세계",
+    "prob": 59.0,
+    "ev": 0.2
+   },
+   {
+    "code": "012200",
+    "name": "계양전기",
+    "prob": 51.9,
+    "ev": 0.18
+   },
+   {
+    "code": "005090",
+    "name": "SGC에너지",
+    "prob": 54.2,
+    "ev": 0.17
    }
   ],
   "result": null,
