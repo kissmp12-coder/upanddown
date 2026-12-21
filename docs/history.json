@@ -1864,7 +1864,65 @@
     "ev": -0.29
    }
   ],
-  "result": null,
+  "result": {
+   "next_date": "2026-12-18",
+   "exit_date": "2026-12-21",
+   "hit": 2,
+   "total": 10,
+   "avg_ret": -0.72,
+   "items": [
+    {
+     "code": "006400",
+     "hit": false,
+     "ret": -0.15
+    },
+    {
+     "code": "008970",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "014990",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "000650",
+     "hit": false,
+     "ret": -2.65
+    },
+    {
+     "code": "271560",
+     "hit": false,
+     "ret": 0.44
+    },
+    {
+     "code": "004370",
+     "hit": false,
+     "ret": -1.99
+    },
+    {
+     "code": "051900",
+     "hit": false,
+     "ret": -2.7
+    },
+    {
+     "code": "066970",
+     "hit": false,
+     "ret": 0.43
+    },
+    {
+     "code": "000080",
+     "hit": false,
+     "ret": -2.5
+    },
+    {
+     "code": "090430",
+     "hit": false,
+     "ret": -1.62
+    }
+   ]
+  },
   "demo": false,
   "method": "plus2",
   "target": 2.0,
@@ -1932,6 +1990,76 @@
     "name": "SGC에너지",
     "prob": 54.2,
     "ev": 0.17
+   }
+  ],
+  "result": null,
+  "demo": false,
+  "method": "plus2",
+  "target": 2.0,
+  "cost": 0.25
+ },
+ {
+  "base_date": "2026-12-21",
+  "picks": [
+   {
+    "code": "082740",
+    "name": "한화엔진",
+    "prob": 60.3,
+    "ev": 0.14
+   },
+   {
+    "code": "200880",
+    "name": "서연이화",
+    "prob": 50.8,
+    "ev": -0.01
+   },
+   {
+    "code": "071090",
+    "name": "하이스틸",
+    "prob": 49.3,
+    "ev": -0.02
+   },
+   {
+    "code": "052690",
+    "name": "한전기술",
+    "prob": 57.0,
+    "ev": -0.05
+   },
+   {
+    "code": "161390",
+    "name": "한국타이어앤테크놀로지",
+    "prob": 36.6,
+    "ev": -0.05
+   },
+   {
+    "code": "005010",
+    "name": "휴스틸",
+    "prob": 49.6,
+    "ev": -0.07
+   },
+   {
+    "code": "051910",
+    "name": "LG화학",
+    "prob": 50.2,
+    "ev": -0.11
+   },
+   {
+    "code": "032640",
+    "name": "LG유플러스",
+    "prob": 31.2,
+    "ev": -0.12
+   },
+   {
+    "code": "017800",
+    "name": "현대엘리베이터",
+    "prob": 35.2,
+    "ev": -0.13
+   },
+   {
+    "code": "000080",
+    "name": "하이트진로",
+    "prob": 18.5,
+    "ev": -0.15
    }
   ],
   "result": null,
