@@ -1992,7 +1992,65 @@
     "ev": 0.17
    }
   ],
-  "result": null,
+  "result": {
+   "next_date": "2026-12-21",
+   "exit_date": "2026-12-22",
+   "hit": 3,
+   "total": 10,
+   "avg_ret": 0.06,
+   "items": [
+    {
+     "code": "259960",
+     "hit": false,
+     "ret": -3.97
+    },
+    {
+     "code": "282330",
+     "hit": false,
+     "ret": -3.96
+    },
+    {
+     "code": "006660",
+     "hit": false,
+     "ret": -0.81
+    },
+    {
+     "code": "462870",
+     "hit": false,
+     "ret": 4.41
+    },
+    {
+     "code": "267270",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "029460",
+     "hit": false,
+     "ret": -0.25
+    },
+    {
+     "code": "005830",
+     "hit": false,
+     "ret": -0.01
+    },
+    {
+     "code": "004170",
+     "hit": false,
+     "ret": -0.06
+    },
+    {
+     "code": "012200",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "005090",
+     "hit": true,
+     "ret": 1.75
+    }
+   ]
+  },
   "demo": false,
   "method": "plus2",
   "target": 2.0,
@@ -2060,6 +2118,76 @@
     "name": "하이트진로",
     "prob": 18.5,
     "ev": -0.15
+   }
+  ],
+  "result": null,
+  "demo": false,
+  "method": "plus2",
+  "target": 2.0,
+  "cost": 0.25
+ },
+ {
+  "base_date": "2026-12-22",
+  "picks": [
+   {
+    "code": "064400",
+    "name": "LG씨엔에스",
+    "prob": 61.3,
+    "ev": 0.15
+   },
+   {
+    "code": "025540",
+    "name": "한국단자",
+    "prob": 57.0,
+    "ev": 0.05
+   },
+   {
+    "code": "006110",
+    "name": "삼아알미늄",
+    "prob": 69.2,
+    "ev": 0.02
+   },
+   {
+    "code": "010640",
+    "name": "진양폴리",
+    "prob": 71.2,
+    "ev": 0.01
+   },
+   {
+    "code": "021240",
+    "name": "코웨이",
+    "prob": 43.8,
+    "ev": 0.01
+   },
+   {
+    "code": "105560",
+    "name": "KB금융",
+    "prob": 36.3,
+    "ev": -0.0
+   },
+   {
+    "code": "007810",
+    "name": "코리아써키트",
+    "prob": 63.2,
+    "ev": -0.01
+   },
+   {
+    "code": "028050",
+    "name": "삼성E&A",
+    "prob": 56.5,
+    "ev": -0.03
+   },
+   {
+    "code": "285130",
+    "name": "SK케미칼",
+    "prob": 50.5,
+    "ev": -0.04
+   },
+   {
+    "code": "004310",
+    "name": "현대약품",
+    "prob": 56.8,
+    "ev": -0.04
    }
   ],
   "result": null,

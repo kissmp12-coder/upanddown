@@ -1,127 +1,215 @@
 {
  "enabled": true,
  "demo": false,
- "updated_at": "2026-12-21T22:35+09:00",
+ "updated_at": "2026-12-22T19:17+09:00",
  "coverage_start": "2024-06-14",
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "items": [
   {
-   "code": "006360",
-   "name": "GS건설",
+   "code": "097230",
+   "name": "HJ중공업",
    "category": "공급계약",
    "tone": 1,
    "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800703"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800404"
   },
   {
-   "code": "058730",
-   "name": "다스코",
+   "code": "001260",
+   "name": "남광토건",
    "category": "공급계약",
    "tone": 1,
    "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800258"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800614"
   },
   {
-   "code": "007120",
-   "name": "미래아이앤지",
-   "category": "공급계약",
-   "tone": 1,
-   "title": "단일판매ㆍ공급계약체결(자율공시)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800844"
-  },
-  {
-   "code": "011930",
-   "name": "신성이엔지",
+   "code": "005960",
+   "name": "동부건설",
    "category": "공급계약",
    "tone": 1,
    "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800110"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800814"
   },
   {
-   "code": "013870",
-   "name": "지엠비코리아",
+   "code": "336260",
+   "name": "두산퓨얼셀",
    "category": "공급계약",
    "tone": 1,
    "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800453"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800055"
   },
   {
-   "code": "012450",
-   "name": "한화에어로스페이스",
+   "code": "336260",
+   "name": "두산퓨얼셀",
    "category": "공급계약",
    "tone": 1,
    "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800290"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800058"
   },
   {
-   "code": "003650",
-   "name": "미창석유공업",
+   "code": "012750",
+   "name": "에스원",
+   "category": "공급계약",
+   "tone": 1,
+   "title": "단일판매ㆍ공급계약체결",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800806"
+  },
+  {
+   "code": "064350",
+   "name": "현대로템",
+   "category": "공급계약",
+   "tone": 1,
+   "title": "단일판매ㆍ공급계약체결",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800612"
+  },
+  {
+   "code": "001080",
+   "name": "MH머트리얼즈",
+   "category": "자사주매입",
+   "tone": 1,
+   "title": "주요사항보고서(자기주식취득결정)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000335"
+  },
+  {
+   "code": "081660",
+   "name": "미스토홀딩스",
+   "category": "자사주매입",
+   "tone": 1,
+   "title": "주요사항보고서(자기주식취득결정)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000474"
+  },
+  {
+   "code": "005830",
+   "name": "DB손해보험",
    "category": "자사주소각",
    "tone": 1,
    "title": "주식소각결정",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800251"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800732"
   },
   {
-   "code": "090370",
-   "name": "메타랩스",
+   "code": "097230",
+   "name": "HJ중공업",
+   "category": "자사주소각",
+   "tone": 1,
+   "title": "주식소각결정",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800351"
+  },
+  {
+   "code": "001080",
+   "name": "MH머트리얼즈",
+   "category": "자사주소각",
+   "tone": 1,
+   "title": "주식소각결정",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800318"
+  },
+  {
+   "code": "081660",
+   "name": "미스토홀딩스",
+   "category": "자사주소각",
+   "tone": 1,
+   "title": "주식소각결정",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800488"
+  },
+  {
+   "code": "003670",
+   "name": "포스코퓨처엠",
+   "category": "자사주소각",
+   "tone": 1,
+   "title": "주식소각결정",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800798"
+  },
+  {
+   "code": "446070",
+   "name": "유니드비티플러스",
+   "category": "계약해지",
+   "tone": -1,
+   "title": "주요사항보고서(자기주식취득신탁계약해지결정)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000326"
+  },
+  {
+   "code": "001470",
+   "name": "삼부토건",
+   "category": "사채발행",
+   "tone": -1,
+   "title": "주요사항보고서(전환사채권발행결정)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000653"
+  },
+  {
+   "code": "001470",
+   "name": "삼부토건",
+   "category": "사채발행",
+   "tone": -1,
+   "title": "주요사항보고서(전환사채권발행결정)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000655"
+  },
+  {
+   "code": "025750",
+   "name": "한솔홈데코",
    "category": "소송·위험",
    "tone": -1,
    "title": "투자유의안내 (관리종목지정 우려 예고)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800582"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800695"
   },
   {
-   "code": "011300",
-   "name": "우성머티리얼스",
-   "category": "소송·위험",
-   "tone": -1,
-   "title": "소송등의제기ㆍ신청(경영권분쟁소송)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800631"
-  },
-  {
-   "code": "036420",
-   "name": "콘텐트리중앙",
-   "category": "소송·위험",
-   "tone": -1,
-   "title": "투자유의안내 (관리종목지정 우려 예고)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800675"
-  },
-  {
-   "code": "001530",
-   "name": "디아이동일",
+   "code": "006840",
+   "name": "AK홀딩스",
    "category": "유상증자",
    "tone": -1,
-   "title": "주요사항보고서(유상증자결정)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000497"
+   "title": "유상증자결정(종속회사의주요경영사항)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800756"
   },
   {
-   "code": "007460",
-   "name": "에이프로젠",
-   "category": "유상증자",
-   "tone": -1,
-   "title": "주요사항보고서(유상증자결정)(자회사의 주요경영사항) (제3자배정)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800876"
-  },
-  {
-   "code": "004690",
-   "name": "삼천리",
+   "code": "009160",
+   "name": "SIMPAC",
    "category": "자사주처분",
    "tone": -1,
    "title": "주요사항보고서(자기주식처분결정)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000274"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000525"
   },
   {
-   "code": "042660",
-   "name": "한화오션",
+   "code": "006980",
+   "name": "우성",
    "category": "자사주처분",
    "tone": -1,
    "title": "주요사항보고서(자기주식처분결정)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000219"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000503"
+  },
+  {
+   "code": "000880",
+   "name": "한화",
+   "category": "자사주처분",
+   "tone": -1,
+   "title": "주요사항보고서(자기주식처분결정)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000432"
+  },
+  {
+   "code": "0220W0",
+   "name": "한화머시너리앤서비스홀딩스",
+   "category": "자사주처분",
+   "tone": -1,
+   "title": "주요사항보고서(자기주식처분결정)(자회사의 주요경영사항)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800641"
+  },
+  {
+   "code": "489790",
+   "name": "한화비전",
+   "category": "자사주처분",
+   "tone": -1,
+   "title": "주요사항보고서(자기주식처분결정)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000473"
+  },
+  {
+   "code": "272210",
+   "name": "한화시스템",
+   "category": "자사주처분",
+   "tone": -1,
+   "title": "주요사항보고서(자기주식처분결정)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000622"
   }
  ],
  "counts": {
-  "pos": 7,
-  "neg": 7,
+  "pos": 14,
+  "neg": 11,
   "earn": 0,
-  "all": 61
+  "all": 74
  }
 }
