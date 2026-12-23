@@ -2120,7 +2120,65 @@
     "ev": -0.15
    }
   ],
-  "result": null,
+  "result": {
+   "next_date": "2026-12-22",
+   "exit_date": "2026-12-23",
+   "hit": 1,
+   "total": 10,
+   "avg_ret": -0.81,
+   "items": [
+    {
+     "code": "082740",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "200880",
+     "hit": false,
+     "ret": -6.23
+    },
+    {
+     "code": "071090",
+     "hit": false,
+     "ret": -1.96
+    },
+    {
+     "code": "052690",
+     "hit": false,
+     "ret": -2.8
+    },
+    {
+     "code": "161390",
+     "hit": false,
+     "ret": 0.37
+    },
+    {
+     "code": "005010",
+     "hit": false,
+     "ret": 1.31
+    },
+    {
+     "code": "051910",
+     "hit": false,
+     "ret": -0.06
+    },
+    {
+     "code": "032640",
+     "hit": false,
+     "ret": 0.64
+    },
+    {
+     "code": "017800",
+     "hit": false,
+     "ret": -1.55
+    },
+    {
+     "code": "000080",
+     "hit": false,
+     "ret": 0.38
+    }
+   ]
+  },
   "demo": false,
   "method": "plus2",
   "target": 2.0,
@@ -2188,6 +2246,76 @@
     "name": "현대약품",
     "prob": 56.8,
     "ev": -0.04
+   }
+  ],
+  "result": null,
+  "demo": false,
+  "method": "plus2",
+  "target": 2.0,
+  "cost": 0.25
+ },
+ {
+  "base_date": "2026-12-23",
+  "picks": [
+   {
+    "code": "004370",
+    "name": "농심",
+    "prob": 37.4,
+    "ev": 0.28
+   },
+   {
+    "code": "035720",
+    "name": "카카오",
+    "prob": 46.5,
+    "ev": 0.27
+   },
+   {
+    "code": "138930",
+    "name": "BNK금융지주",
+    "prob": 47.2,
+    "ev": 0.27
+   },
+   {
+    "code": "036460",
+    "name": "한국가스공사",
+    "prob": 36.9,
+    "ev": 0.25
+   },
+   {
+    "code": "069620",
+    "name": "대웅제약",
+    "prob": 42.6,
+    "ev": 0.25
+   },
+   {
+    "code": "071090",
+    "name": "하이스틸",
+    "prob": 57.1,
+    "ev": 0.25
+   },
+   {
+    "code": "241560",
+    "name": "두산밥캣",
+    "prob": 37.4,
+    "ev": 0.24
+   },
+   {
+    "code": "251270",
+    "name": "넷마블",
+    "prob": 40.0,
+    "ev": 0.23
+   },
+   {
+    "code": "007310",
+    "name": "오뚜기",
+    "prob": 43.9,
+    "ev": 0.23
+   },
+   {
+    "code": "064960",
+    "name": "SNT모티브",
+    "prob": 40.8,
+    "ev": 0.23
    }
   ],
   "result": null,
