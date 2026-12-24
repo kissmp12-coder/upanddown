@@ -2248,7 +2248,65 @@
     "ev": -0.04
    }
   ],
-  "result": null,
+  "result": {
+   "next_date": "2026-12-23",
+   "exit_date": "2026-12-24",
+   "hit": 3,
+   "total": 10,
+   "avg_ret": -1.16,
+   "items": [
+    {
+     "code": "064400",
+     "hit": false,
+     "ret": -1.18
+    },
+    {
+     "code": "025540",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "006110",
+     "hit": false,
+     "ret": 0.63
+    },
+    {
+     "code": "010640",
+     "hit": false,
+     "ret": -16.73
+    },
+    {
+     "code": "021240",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "105560",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "007810",
+     "hit": false,
+     "ret": 1.03
+    },
+    {
+     "code": "028050",
+     "hit": false,
+     "ret": 0.17
+    },
+    {
+     "code": "285130",
+     "hit": false,
+     "ret": -0.25
+    },
+    {
+     "code": "004310",
+     "hit": false,
+     "ret": -0.52
+    }
+   ]
+  },
   "demo": false,
   "method": "plus2",
   "target": 2.0,
@@ -2316,6 +2374,76 @@
     "name": "SNT모티브",
     "prob": 40.8,
     "ev": 0.23
+   }
+  ],
+  "result": null,
+  "demo": false,
+  "method": "plus2",
+  "target": 2.0,
+  "cost": 0.25
+ },
+ {
+  "base_date": "2026-12-24",
+  "picks": [
+   {
+    "code": "004310",
+    "name": "현대약품",
+    "prob": 52.3,
+    "ev": 0.01
+   },
+   {
+    "code": "006110",
+    "name": "삼아알미늄",
+    "prob": 62.0,
+    "ev": -0.02
+   },
+   {
+    "code": "033240",
+    "name": "자화전자",
+    "prob": 65.5,
+    "ev": -0.02
+   },
+   {
+    "code": "0120G0",
+    "name": "삼양바이오팜",
+    "prob": 65.5,
+    "ev": -0.03
+   },
+   {
+    "code": "003160",
+    "name": "디아이",
+    "prob": 59.8,
+    "ev": -0.04
+   },
+   {
+    "code": "281820",
+    "name": "케이씨텍",
+    "prob": 65.5,
+    "ev": -0.05
+   },
+   {
+    "code": "008970",
+    "name": "KBI동양철관",
+    "prob": 57.2,
+    "ev": -0.09
+   },
+   {
+    "code": "082740",
+    "name": "한화엔진",
+    "prob": 59.2,
+    "ev": -0.1
+   },
+   {
+    "code": "001450",
+    "name": "현대해상",
+    "prob": 56.0,
+    "ev": -0.1
+   },
+   {
+    "code": "031820",
+    "name": "아이티센씨티에스",
+    "prob": 65.6,
+    "ev": -0.1
    }
   ],
   "result": null,

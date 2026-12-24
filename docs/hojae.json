@@ -1,199 +1,207 @@
 {
  "enabled": true,
  "demo": false,
- "updated_at": "2026-12-23T22:32+09:00",
+ "updated_at": "2026-12-24T19:16+09:00",
  "coverage_start": "2024-06-14",
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "items": [
   {
-   "code": "097230",
-   "name": "HJ중공업",
+   "code": "015590",
+   "name": "DKME",
    "category": "공급계약",
    "tone": 1,
    "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800150"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800412"
   },
   {
-   "code": "013580",
-   "name": "계룡건설산업",
+   "code": "006360",
+   "name": "GS건설",
    "category": "공급계약",
    "tone": 1,
    "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800114"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800267"
   },
   {
-   "code": "001260",
-   "name": "남광토건",
-   "category": "공급계약",
-   "tone": 1,
-   "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800564"
-  },
-  {
-   "code": "034020",
-   "name": "두산에너빌리티",
-   "category": "공급계약",
-   "tone": 1,
-   "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800588"
-  },
-  {
-   "code": "007610",
-   "name": "선도전기",
-   "category": "공급계약",
-   "tone": 1,
-   "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800173"
-  },
-  {
-   "code": "112610",
-   "name": "씨에스윈드",
-   "category": "공급계약",
-   "tone": 1,
-   "title": "단일판매ㆍ공급계약체결(자율공시)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800179"
-  },
-  {
-   "code": "112610",
-   "name": "씨에스윈드",
-   "category": "공급계약",
-   "tone": 1,
-   "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800193"
-  },
-  {
-   "code": "002020",
-   "name": "코오롱",
+   "code": "012630",
+   "name": "HDC",
    "category": "공급계약",
    "tone": 1,
    "title": "단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800366"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800947"
   },
   {
-   "code": "003070",
-   "name": "코오롱글로벌",
+   "code": "012630",
+   "name": "HDC",
+   "category": "공급계약",
+   "tone": 1,
+   "title": "단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800949"
+  },
+  {
+   "code": "014790",
+   "name": "HL D&I",
    "category": "공급계약",
    "tone": 1,
    "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800357"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800174"
   },
   {
-   "code": "272210",
-   "name": "한화시스템",
+   "code": "060980",
+   "name": "HL홀딩스",
+   "category": "공급계약",
+   "tone": 1,
+   "title": "단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800192"
+  },
+  {
+   "code": "294870",
+   "name": "IPARK현대산업개발",
    "category": "공급계약",
    "tone": 1,
    "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800388"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800942"
   },
   {
-   "code": "082740",
-   "name": "한화엔진",
+   "code": "294870",
+   "name": "IPARK현대산업개발",
    "category": "공급계약",
    "tone": 1,
    "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800276"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800943"
   },
   {
-   "code": "005870",
-   "name": "휴니드테크놀러지스",
+   "code": "079550",
+   "name": "LIG디펜스앤에어로스페이스",
    "category": "공급계약",
    "tone": 1,
    "title": "단일판매ㆍ공급계약체결",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800162"
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800055"
   },
   {
-   "code": "000680",
-   "name": "LS네트웍스",
-   "category": "자사주소각",
+   "code": "079550",
+   "name": "LIG디펜스앤에어로스페이스",
+   "category": "공급계약",
    "tone": 1,
-   "title": "주식소각결정",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800864"
+   "title": "단일판매ㆍ공급계약체결",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800132"
   },
   {
-   "code": "077970",
-   "name": "STX엔진",
-   "category": "자사주소각",
+   "code": "002990",
+   "name": "금호건설",
+   "category": "공급계약",
    "tone": 1,
-   "title": "주식소각결정",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800430"
+   "title": "단일판매ㆍ공급계약체결",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800762"
   },
   {
    "code": "005960",
    "name": "동부건설",
+   "category": "공급계약",
+   "tone": 1,
+   "title": "단일판매ㆍ공급계약체결",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800881"
+  },
+  {
+   "code": "000640",
+   "name": "동아제약",
+   "category": "공급계약",
+   "tone": 1,
+   "title": "단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800151"
+  },
+  {
+   "code": "028260",
+   "name": "삼성물산",
+   "category": "공급계약",
+   "tone": 1,
+   "title": "단일판매ㆍ공급계약체결",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800810"
+  },
+  {
+   "code": "013360",
+   "name": "일성건설",
+   "category": "공급계약",
+   "tone": 1,
+   "title": "단일판매ㆍ공급계약체결",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800929"
+  },
+  {
+   "code": "007110",
+   "name": "일신석재",
+   "category": "공급계약",
+   "tone": 1,
+   "title": "단일판매ㆍ공급계약체결",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800578"
+  },
+  {
+   "code": "023350",
+   "name": "한국종합기술",
+   "category": "공급계약",
+   "tone": 1,
+   "title": "단일판매ㆍ공급계약체결",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800396"
+  },
+  {
+   "code": "003010",
+   "name": "혜인",
+   "category": "공급계약",
+   "tone": 1,
+   "title": "단일판매ㆍ공급계약체결",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800171"
+  },
+  {
+   "code": "001770",
+   "name": "SHD",
+   "category": "자사주소각",
+   "tone": 1,
+   "title": "주식소각결정",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800239"
+  },
+  {
+   "code": "000210",
+   "name": "DL",
    "category": "계약해지",
    "tone": -1,
-   "title": "단일판매ㆍ공급계약해지",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800844"
+   "title": "주요사항보고서(자기주식취득신탁계약해지결정)(자회사의 주요경영사항)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800766"
   },
   {
-   "code": "001470",
-   "name": "삼부토건",
-   "category": "사채발행",
+   "code": "375500",
+   "name": "DL이앤씨",
+   "category": "계약해지",
    "tone": -1,
-   "title": "주요사항보고서(전환사채권발행결정)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000517"
+   "title": "주요사항보고서(자기주식취득신탁계약해지결정)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000538"
   },
   {
-   "code": "003920",
-   "name": "남양유업",
+   "code": "012280",
+   "name": "영화금속",
+   "category": "계약해지",
+   "tone": -1,
+   "title": "주요사항보고서(자기주식취득신탁계약해지결정)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000536"
+  },
+  {
+   "code": "000490",
+   "name": "대동",
    "category": "소송·위험",
    "tone": -1,
-   "title": "횡령ㆍ배임사실확인",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800898"
+   "title": "회생절차개시신청(종속회사의주요경영사항)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800932"
   },
   {
-   "code": "403550",
-   "name": "쏘카",
-   "category": "유상증자",
-   "tone": -1,
-   "title": "유상증자결정(종속회사의주요경영사항)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800216"
-  },
-  {
-   "code": "009410",
-   "name": "태영건설",
-   "category": "유상증자",
-   "tone": -1,
-   "title": "주요사항보고서(유상증자결정)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000698"
-  },
-  {
-   "code": "363280",
-   "name": "티와이홀딩스",
-   "category": "유상증자",
-   "tone": -1,
-   "title": "주요사항보고서(유상증자결정)(자회사의 주요경영사항)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800759"
-  },
-  {
-   "code": "001510",
-   "name": "SK증권",
-   "category": "자사주처분",
-   "tone": -1,
-   "title": "주요사항보고서(자기주식처분결정)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000667"
-  },
-  {
-   "code": "009830",
-   "name": "한화솔루션",
-   "category": "자사주처분",
-   "tone": -1,
-   "title": "주요사항보고서(자기주식처분결정)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000695"
-  },
-  {
-   "code": "012450",
-   "name": "한화에어로스페이스",
-   "category": "자사주처분",
-   "tone": -1,
-   "title": "주요사항보고서(자기주식처분결정)",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000583"
+   "code": "071320",
+   "name": "지역난방공사",
+   "category": "실적",
+   "tone": 0,
+   "title": "영업(잠정)실적(공정공시)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800189"
   }
  ],
  "counts": {
-  "pos": 14,
-  "neg": 9,
-  "earn": 0,
-  "all": 56
+  "pos": 19,
+  "neg": 4,
+  "earn": 1,
+  "all": 64
  }
 }
