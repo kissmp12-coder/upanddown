@@ -2376,7 +2376,65 @@
     "ev": 0.23
    }
   ],
-  "result": null,
+  "result": {
+   "next_date": "2026-12-24",
+   "exit_date": "2026-12-28",
+   "hit": 4,
+   "total": 10,
+   "avg_ret": -0.06,
+   "items": [
+    {
+     "code": "004370",
+     "hit": false,
+     "ret": -1.53
+    },
+    {
+     "code": "035720",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "138930",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "036460",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "069620",
+     "hit": false,
+     "ret": -1.35
+    },
+    {
+     "code": "071090",
+     "hit": false,
+     "ret": -0.42
+    },
+    {
+     "code": "241560",
+     "hit": false,
+     "ret": -0.86
+    },
+    {
+     "code": "251270",
+     "hit": false,
+     "ret": -1.81
+    },
+    {
+     "code": "007310",
+     "hit": false,
+     "ret": -1.65
+    },
+    {
+     "code": "064960",
+     "hit": true,
+     "ret": 1.75
+    }
+   ]
+  },
   "demo": false,
   "method": "plus2",
   "target": 2.0,
@@ -2444,6 +2502,76 @@
     "name": "아이티센씨티에스",
     "prob": 65.6,
     "ev": -0.1
+   }
+  ],
+  "result": null,
+  "demo": false,
+  "method": "plus2",
+  "target": 2.0,
+  "cost": 0.25
+ },
+ {
+  "base_date": "2026-12-28",
+  "picks": [
+   {
+    "code": "014990",
+    "name": "인디에프",
+    "prob": 65.7,
+    "ev": 0.29
+   },
+   {
+    "code": "377300",
+    "name": "카카오페이",
+    "prob": 62.3,
+    "ev": 0.17
+   },
+   {
+    "code": "000660",
+    "name": "SK하이닉스",
+    "prob": 63.2,
+    "ev": 0.13
+   },
+   {
+    "code": "034220",
+    "name": "LG디스플레이",
+    "prob": 44.0,
+    "ev": 0.13
+   },
+   {
+    "code": "047050",
+    "name": "포스코인터내셔널",
+    "prob": 53.7,
+    "ev": 0.09
+   },
+   {
+    "code": "483650",
+    "name": "달바글로벌",
+    "prob": 59.3,
+    "ev": 0.08
+   },
+   {
+    "code": "353200",
+    "name": "대덕전자",
+    "prob": 59.9,
+    "ev": 0.05
+   },
+   {
+    "code": "329180",
+    "name": "HD현대중공업",
+    "prob": 53.2,
+    "ev": 0.05
+   },
+   {
+    "code": "120110",
+    "name": "코오롱인더",
+    "prob": 55.4,
+    "ev": 0.05
+   },
+   {
+    "code": "000670",
+    "name": "영풍",
+    "prob": 54.5,
+    "ev": 0.04
    }
   ],
   "result": null,
