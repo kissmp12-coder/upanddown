@@ -2632,7 +2632,65 @@
     "ev": 0.04
    }
   ],
-  "result": null,
+  "result": {
+   "next_date": "2026-12-29",
+   "exit_date": "2026-12-30",
+   "hit": 8,
+   "total": 10,
+   "avg_ret": 1.19,
+   "items": [
+    {
+     "code": "014990",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "377300",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "000660",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "034220",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "047050",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "483650",
+     "hit": false,
+     "ret": 0.15
+    },
+    {
+     "code": "353200",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "329180",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "120110",
+     "hit": true,
+     "ret": 1.75
+    },
+    {
+     "code": "000670",
+     "hit": false,
+     "ret": -2.21
+    }
+   ]
+  },
   "demo": false,
   "method": "plus2",
   "target": 2.0,
@@ -2700,6 +2758,76 @@
     "name": "한온시스템",
     "prob": 57.8,
     "ev": 0.49
+   }
+  ],
+  "result": null,
+  "demo": false,
+  "method": "plus2",
+  "target": 2.0,
+  "cost": 0.25
+ },
+ {
+  "base_date": "2026-12-30",
+  "picks": [
+   {
+    "code": "161390",
+    "name": "한국타이어앤테크놀로지",
+    "prob": 35.2,
+    "ev": 0.0
+   },
+   {
+    "code": "015760",
+    "name": "한국전력",
+    "prob": 32.4,
+    "ev": -0.08
+   },
+   {
+    "code": "006340",
+    "name": "대원전선",
+    "prob": 60.3,
+    "ev": -0.1
+   },
+   {
+    "code": "138930",
+    "name": "BNK금융지주",
+    "prob": 33.6,
+    "ev": -0.11
+   },
+   {
+    "code": "055550",
+    "name": "신한지주",
+    "prob": 29.9,
+    "ev": -0.12
+   },
+   {
+    "code": "016360",
+    "name": "삼성증권",
+    "prob": 34.4,
+    "ev": -0.14
+   },
+   {
+    "code": "375500",
+    "name": "DL이앤씨",
+    "prob": 39.8,
+    "ev": -0.14
+   },
+   {
+    "code": "051600",
+    "name": "한전KPS",
+    "prob": 28.1,
+    "ev": -0.15
+   },
+   {
+    "code": "009970",
+    "name": "영원무역홀딩스",
+    "prob": 45.7,
+    "ev": -0.16
+   },
+   {
+    "code": "030200",
+    "name": "KT",
+    "prob": 22.6,
+    "ev": -0.16
    }
   ],
   "result": null,
